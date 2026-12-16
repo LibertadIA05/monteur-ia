@@ -1,18 +1,16 @@
 """Contrôle de la vidéo montée : format, durée, volume, pauses, planche (1 image/s), retranscription du son (ENTENDU) face au texte prévu (PRÉVU).
 Usage : python controler.py <dossier vidéo ou guide.json>
-Si l'API Mistral ne répond pas, le contrôle continue sans la retranscription."""
+Retranscription par voix.py (Mistral si la clé est posée, sinon Whisper sur la machine) ; en cas d'échec, le contrôle continue sans elle."""
 import difflib
-import os
 import re
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
-import httpx
-
 import sous_titres
 import timeline
+import voix
 
 
 def mesurer(mp4):
@@ -24,17 +22,9 @@ def mesurer(mp4):
 
 
 def retranscrire(mp3):
-    cle = (os.environ.get("MISTRAL_API_KEY") or "").strip()
-    if not cle:
-        return None, "MISTRAL_API_KEY absente"
     try:
-        with mp3.open("rb") as f:
-            rep = httpx.post("https://api.mistral.ai/v1/audio/transcriptions", headers={"Authorization": f"Bearer {cle}"},
-                             files=[("model", (None, "voxtral-mini-latest")), ("language", (None, "fr")), ("file", ("c.mp3", f, "audio/mpeg"))], timeout=200)
-        if rep.status_code != 200:
-            return None, f"HTTP {rep.status_code}"
-        return rep.json().get("text"), None
-    except Exception as e:  # réseau, délai…
+        return voix.transcrire(mp3, mots=False).get("text"), None
+    except Exception as e:  # réseau, modèle absent, délai…
         return None, str(e)[:120]
 
 

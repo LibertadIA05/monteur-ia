@@ -8,7 +8,7 @@ Toutes les commandes se lancent depuis `moteur/`. `<V>` = le dossier de la vidé
 
 1. Déposer la prise dans `<V>/`. Fichier kDrive « en ligne seulement » : le copier d'abord dans `C:/Users/marti/AppData/Local/Temp/`.
    **Prise HDR** (iPhone en HLG : `ffprobe` montre `color_transfer=arib-std-b67`) : la convertir une fois en SDR 30 i/s avec la courbe du moteur (`monter.HDR_SDR`, `-vf "<HDR_SDR>,fps=30"`), ou mettre `"hdr": true` dans le guide. Courbe corrigée le 04/12/2026 : l'ancienne (mobius) donnait une image laiteuse, trop claire et rosée. Exemple : `Instagram/jours/2026-12-04/outils/reconvertir.py`.
-2. Transcrire : `python transcrire.py "<prise.mp4>" --dossier "<V>" --vocab "CV,auxiliaire"` (écrit `mots_mix.json` et `transcription-lisible.txt` ; clé `MISTRAL_API_KEY`).
+2. Transcrire : `python transcrire.py "<prise.mp4>" --dossier "<V>" --vocab "CV,auxiliaire"` (écrit `mots_mix.json` et `transcription-lisible.txt` ; Mistral si `MISTRAL_API_KEY` est posée, sinon Whisper sur la machine, `voix.py`).
 3. Choisir les morceaux : `python mots.py "<V>" 19 23` affiche les mots avec leurs temps. Écrire `guide.json` (voir plus bas).
 4. Cadrer la tête : `python monter.py "<V>" --tetes` montre chaque morceau tel qu'il sera monté (partage ou plein écran), avec la couture, la croix du repère `cx, cy`, le haut des cheveux (vert) et le menton (bleu), et propose `visage {z, yf}` pour une tête entière. Le moteur avertit si la tête est coupée (moins de 40 px d'air au-dessus des cheveux, menton coupé). Si OpenCV est installé, `--auto-tete` propose `cx, cy`. Corriger dans `guide.json`.
 5. Écrire `storyboard.json`, puis le vérifier : `python monter.py "<V>" --verifier` (erreurs, avertissements, débordements ; rien n'est rendu).

@@ -35,7 +35,7 @@ Les vidéos ne passent jamais par GitHub : seulement par ton kDrive.
 
 ## Installation (une fois)
 
-`outils/poser_secrets.ps1` pose sur GitHub la clé API Claude, la clé Mistral, le jeton kDrive et le numéro du kDrive. Rien ne s'affiche à l'écran.
+`outils/poser_secrets.ps1` pose sur GitHub la clé API Anthropic (et le jeton kDrive s'il manque). Rien ne s'affiche à l'écran. Le numéro du kDrive (3570197) et son dossier de départ (`Private`) sont des variables du dépôt. Pas de clé Mistral : la transcription se fait par Whisper sur le serveur.
 
 ## Vérifier sans dépenser
 

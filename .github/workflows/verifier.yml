@@ -1,5 +1,5 @@
 name: verifier
-# Sans IA ni clé : les tests du moteur, des outils et de Remotion, puis un rendu complet de l'exemple sur une prise de synthèse.
+# Sans clé ni crédit : les tests (Whisper compris, sur la voix d'essai) du moteur, des outils et de Remotion, puis un rendu complet de l'exemple sur une prise de synthèse.
 on:
   push:
     branches: [main]
@@ -15,8 +15,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/preparer
-      - name: Tests du moteur
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-large-v3-turbo
+      - name: Tests du moteur, Whisper compris
         working-directory: moteur
+        env:
+          ESSAI_WHISPER: "1"
         run: python -m pytest tests -q
       - name: Tests des outils
         run: python -m pytest outils/tests -q

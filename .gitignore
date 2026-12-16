@@ -16,3 +16,4 @@ travail/
 !remotion/public/sons/*.wav
 *.bak-*
 .env
+!moteur/tests/donnees/*.wav
