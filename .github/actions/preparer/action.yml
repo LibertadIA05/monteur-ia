@@ -14,12 +14,23 @@ runs:
         cache-dependency-path: remotion/package-lock.json
     - name: ffmpeg
       shell: bash
-      run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && ffmpeg -version | head -1
+      env:
+        DEBIAN_FRONTEND: noninteractive
+      run: |
+        # Le 16/12/2026, apt s'est figé 10 min sans un mot : délai, reprise et attente du verrou bornée.
+        for essai in 1 2 3; do
+          sudo -E timeout 300 apt-get -o DPkg::Lock::Timeout=180 -o Acquire::Retries=3 -o Acquire::http::Timeout=30 update -q \
+            && sudo -E timeout 600 apt-get -o DPkg::Lock::Timeout=180 -o Acquire::Retries=3 install -y -q --no-install-recommends ffmpeg \
+            && break
+          echo "apt : essai $essai en échec, nouvel essai dans 20 s"; sleep 20
+        done
+        ffmpeg -version | head -1
     - name: Paquets Python et Chromium
       shell: bash
       run: |
         pip install -r requirements.txt
-        python -m playwright install --with-deps chromium
+        sudo -E timeout 900 env DEBIAN_FRONTEND=noninteractive "$(command -v python)" -m playwright install-deps chromium
+        python -m playwright install chromium
     - name: Remotion
       shell: bash
       working-directory: remotion
