@@ -3,6 +3,10 @@ name: essai-cle
 # Sert à savoir quel solde paie quoi (crédit offert ou solde acheté). N'affiche jamais la clé.
 on:
   workflow_dispatch:
+    inputs:
+      modele:
+        description: modèle essayé
+        default: claude-haiku-5-5
 
 permissions:
   contents: read
@@ -13,20 +17,21 @@ jobs:
     timeout-minutes: 10
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      MODELE: ${{ inputs.modele }}
     steps:
-      - name: Appel direct à l'API (Haiku 5.5, 1 jeton)
+      - name: Appel direct à l'API (1 jeton)
         run: |
           code=$(curl -s -o rep.json -w "%{http_code}" https://api.anthropic.com/v1/messages \
             -H "x-api-key: $ANTHROPIC_API_KEY" -H "anthropic-version: 2023-06-01" -H "content-type: application/json" \
-            -d '{"model":"claude-haiku-5-5","max_tokens":1,"messages":[{"role":"user","content":"ok"}]}')
+            -d '{"model":"'"$MODELE"'","max_tokens":1,"messages":[{"role":"user","content":"ok"}]}')
           echo "API directe : HTTP $code"
           jq -c '{type, stop_reason, error}' rep.json || true
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
-      - name: Appel par Claude Code (Haiku 5.5, un tour)
+      - name: Appel par Claude Code (un tour)
         run: |
           npm install -g --no-audit --no-fund @anthropic-ai/claude-code > /dev/null 2>&1
           claude --version
-          claude -p "Réponds seulement : ok" --model claude-haiku-5-5 --max-turns 1 --output-format json > cc.json 2>&1 || true
+          claude -p "Réponds seulement : ok" --model "$MODELE" --max-turns 1 --output-format json > cc.json 2>&1 || true
           jq -c '{subtype, is_error, result, total_cost_usd}' cc.json 2>/dev/null || tail -c 600 cc.json
