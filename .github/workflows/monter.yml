@@ -25,6 +25,7 @@ jobs:
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@v7
+      - uses: ./.github/actions/renforcer
       - uses: ./.github/actions/preparer
       - uses: actions/cache@v6
         with:
@@ -36,6 +37,7 @@ jobs:
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           github_token: ${{ github.token }}
+          show_full_output: true
           track_progress: true
           prompt: |
             Lis CLAUDE.md, puis fais le montage du ticket n° ${{ github.event.issue.number }}
@@ -50,8 +52,15 @@ jobs:
               "KDRIVE_TOKEN": "${{ secrets.KDRIVE_TOKEN }}",
               "KDRIVE_ID": "${{ vars.KDRIVE_ID }}",
               "KDRIVE_RACINE": "${{ vars.KDRIVE_RACINE }}",
-              "GH_TOKEN": "${{ github.token }}"
+              "GH_TOKEN": "${{ github.token }}",
+              "BASH_DEFAULT_TIMEOUT_MS": "1800000",
+              "BASH_MAX_TIMEOUT_MS": "3600000"
             }}
+      - name: Mémoire et disque pendant le montage
+        if: always()
+        run: |
+          tail -n 80 "$RUNNER_TEMP/ressources.log" || true
+          sudo dmesg 2>/dev/null | grep -iE "out of memory|killed process|oom" | tail -n 20 || true
 
   retoucher:
     if: github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude') && github.actor == github.repository_owner
@@ -59,6 +68,7 @@ jobs:
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@v7
+      - uses: ./.github/actions/renforcer
       - uses: ./.github/actions/preparer
       - uses: actions/cache@v6
         with:
@@ -70,6 +80,7 @@ jobs:
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           github_token: ${{ github.token }}
+          show_full_output: true
           claude_args: |
             --model claude-opus-5-5
             --effort xhigh
@@ -80,5 +91,12 @@ jobs:
               "KDRIVE_TOKEN": "${{ secrets.KDRIVE_TOKEN }}",
               "KDRIVE_ID": "${{ vars.KDRIVE_ID }}",
               "KDRIVE_RACINE": "${{ vars.KDRIVE_RACINE }}",
-              "GH_TOKEN": "${{ github.token }}"
+              "GH_TOKEN": "${{ github.token }}",
+              "BASH_DEFAULT_TIMEOUT_MS": "1800000",
+              "BASH_MAX_TIMEOUT_MS": "3600000"
             }}
+      - name: Mémoire et disque pendant le montage
+        if: always()
+        run: |
+          tail -n 80 "$RUNNER_TEMP/ressources.log" || true
+          sudo dmesg 2>/dev/null | grep -iE "out of memory|killed process|oom" | tail -n 20 || true

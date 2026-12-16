@@ -14,6 +14,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
+      - uses: ./.github/actions/renforcer
       - uses: ./.github/actions/preparer
       - uses: actions/cache@v6
         with:
@@ -40,3 +41,6 @@ jobs:
             ${{ runner.temp }}/essai/apercu.jpg
           if-no-files-found: ignore
           retention-days: 7
+      - name: Mémoire et disque pendant la vérification
+        if: always()
+        run: tail -n 40 "$RUNNER_TEMP/ressources.log" || true
