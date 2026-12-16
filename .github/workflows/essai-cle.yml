@@ -1,37 +1,60 @@
 name: essai-cle
-# Essai à quelques centimes de la clé ANTHROPIC_API_KEY du dépôt : un appel direct à l'API, puis un appel par Claude Code.
-# Sert à savoir quel solde paie quoi (crédit offert ou solde acheté). N'affiche jamais la clé.
+# Essai à quelques centimes de la clé ANTHROPIC_API_KEY du dépôt : un appel direct à l'API, un appel par Claude Code,
+# puis un appel par l'action Claude Code (comme le monteur). Sert à savoir quel solde paie quoi. N'affiche jamais la clé.
 on:
   workflow_dispatch:
     inputs:
       modele:
         description: modèle essayé
-        default: claude-haiku-5-5
+        default: claude-opus-5-5
+      effort:
+        description: effort de Claude Code
+        default: xhigh
 
 permissions:
   contents: read
+  issues: write
+  id-token: write
 
 jobs:
   essai:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       MODELE: ${{ inputs.modele }}
+      EFFORT: ${{ inputs.effort }}
     steps:
+      - uses: actions/checkout@v7
       - name: Appel direct à l'API (1 jeton)
         run: |
           code=$(curl -s -o rep.json -w "%{http_code}" https://api.anthropic.com/v1/messages \
             -H "x-api-key: $ANTHROPIC_API_KEY" -H "anthropic-version: 2023-06-01" -H "content-type: application/json" \
             -d '{"model":"'"$MODELE"'","max_tokens":1,"messages":[{"role":"user","content":"ok"}]}')
-          echo "API directe : HTTP $code"
-          jq -c '{type, stop_reason, error}' rep.json || true
+          echo "RESULTAT API directe : HTTP $code $(jq -c '.error' rep.json)"
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
-      - name: Appel par Claude Code (un tour)
+      - name: Appel par Claude Code, sans puis avec l'effort
         run: |
           npm install -g --no-audit --no-fund @anthropic-ai/claude-code > /dev/null 2>&1
-          claude --version
-          claude -p "Réponds seulement : ok" --model "$MODELE" --max-turns 1 --output-format json > cc.json 2>&1 || true
-          jq -c '{subtype, is_error, result, total_cost_usd}' cc.json 2>/dev/null || tail -c 600 cc.json
+          claude -p "Réponds seulement : ok" --model "$MODELE" --max-turns 1 --output-format json > a.json 2>&1 || true
+          echo "RESULTAT Claude Code sans effort : $(jq -c '{is_error, result, total_cost_usd}' a.json 2>/dev/null || tail -c 300 a.json)"
+          claude -p "Réponds seulement : ok" --model "$MODELE" --effort "$EFFORT" --max-turns 1 --output-format json > b.json 2>&1 || true
+          echo "RESULTAT Claude Code effort $EFFORT : $(jq -c '{is_error, result, total_cost_usd}' b.json 2>/dev/null || tail -c 300 b.json)"
+      - name: Appel par l'action Claude Code (comme le monteur)
+        id: action
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ github.token }}
+          show_full_output: true
+          prompt: "Réponds seulement : ok. N'utilise aucun outil."
+          claude_args: |
+            --model ${{ inputs.modele }}
+            --effort ${{ inputs.effort }}
+            --max-turns 1
+      - name: Résultat de l'action
+        if: always()
+        run: echo "RESULTAT action Claude Code : ${{ steps.action.outcome }}"
