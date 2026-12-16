@@ -55,7 +55,7 @@ Dès le début, ouvre dans le ticket un commentaire de suivi : la liste des éta
 5. **Miniature**, une par vidéo : `export/miniature.png`, à la charte.
 6. **Légendes** dans `legendes.json` du jour, une clé par numéro de vidéo, au format des jours précédents : `ig` (Instagram et TikTok : le hook dit, un texte court, le mot-clé, 3 hashtags dont `#aideadomicile #SAAD`), `li` (LinkedIn : 3 lignes, le hook puis le mot-clé), `rep_titre` et `rep` (le message que Martin envoie à chaque mot-clé).
 7. **Vérifier une fois** avec le sous-agent `verificateur-video`, toutes les vidéos ensemble. Tu corriges seul les textes à l'écran et les légendes. Les phrases de Martin ne se corrigent pas : elles restent dans la vidéo et sont listées dans la livraison.
-8. **Déposer sur le kDrive**, dans le dossier du jour, pour chaque vidéo : `guide.json`, `scene.tsx` (copie de `remotion/src/videos/<nom>.tsx`), `textes-ecran.md`, `mots_mix.json`, `transcription-lisible.txt` et `export/` (vidéo et miniature). Ajoute `legendes.json` et `livraison.md`. Un fichier qui existe déjà est mis de côté par l'outil, jamais écrasé.
+8. **Déposer sur le kDrive**, dans le dossier du jour, pour chaque vidéo : `guide.json`, `scene.tsx` (copie de `remotion/src/videos/<nom>.tsx`), `textes-ecran.md`, `mots_mix.json`, `transcription-lisible.txt` et `export/` (vidéo et miniature). Ajoute `legendes.json` et `livraison.md`. Un fichier qui existe déjà devient une nouvelle version : l'ancienne reste dans l'historique du kDrive.
 9. **Répondre dans le ticket** (`gh issue comment <n> --body-file …`), en 5 lignes au plus, puis la planche de chaque vidéo (celle de l'étape 4.7, `<Temp>/monteur-<nom>/remotion/apercu.jpg` ; `python outils/publier_image.py <jpg>…` rend le Markdown des images). La réponse dit :
    - ce qui a été coupé ;
    - les phrases de Martin signalées, une ligne chacune avec sa preuve ;
@@ -65,7 +65,7 @@ Dès le début, ouvre dans le ticket un commentaire de suivi : la liste des éta
 
 ## Un commentaire « @claude » : la retouche
 
-Télécharge du kDrive le dossier de la vidéo citée. Avec un `scene.tsx` (vidéo montée avec Remotion) : remets-le dans `remotion/src/videos/<nom>.tsx`, refais `prise.mp4` depuis A-roll comme le dit la note du guide, puis la plaque. Sans `scene.tsx` (vidéo montée avant le 16/12, avec `storyboard.json`) : retouche avec le moteur, sauf si Martin demande Remotion ; la scène s'écrit alors d'après le storyboard. Fais la retouche, rends, contrôle, dépose (l'ancienne vidéo est mise de côté), et réponds dans le ticket comme à l'étape 9. Une question de Martin appelle une réponse, pas un rendu.
+Télécharge du kDrive le dossier de la vidéo citée. Avec un `scene.tsx` (vidéo montée avec Remotion) : remets-le dans `remotion/src/videos/<nom>.tsx`, refais `prise.mp4` depuis A-roll comme le dit la note du guide, puis la plaque. Sans `scene.tsx` (vidéo montée avant le 16/12, avec `storyboard.json`) : retouche avec le moteur, sauf si Martin demande Remotion ; la scène s'écrit alors d'après le storyboard. Fais la retouche, rends, contrôle, dépose (l'ancienne vidéo reste dans l'historique du kDrive), et réponds dans le ticket comme à l'étape 9. Une question de Martin appelle une réponse, pas un rendu.
 
 ## Les règles de Martin, pour toutes les vidéos
 
