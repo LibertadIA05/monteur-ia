@@ -1,0 +1,26 @@
+name: preparer
+description: ffmpeg, Python et Chromium pour le moteur, Node et Remotion
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v7
+      with:
+        python-version: "3.12"
+        cache: pip
+    - uses: actions/setup-node@v7
+      with:
+        node-version: "24"
+        cache: npm
+        cache-dependency-path: remotion/package-lock.json
+    - name: ffmpeg
+      shell: bash
+      run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && ffmpeg -version | head -1
+    - name: Paquets Python et Chromium
+      shell: bash
+      run: |
+        pip install -r requirements.txt
+        python -m playwright install --with-deps chromium
+    - name: Remotion
+      shell: bash
+      working-directory: remotion
+      run: npm ci --no-audit --no-fund

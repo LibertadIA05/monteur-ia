@@ -37,7 +37,8 @@ def main():
     guide.update({"source": "prise.mp4", "sortie": "export/essai-9x16.mp4"})
     (sortie / "guide.json").write_text(json.dumps(guide, ensure_ascii=False, indent=1), encoding="utf-8")
     etape("prise de synthèse", ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"testsrc2=size={guide['largeur']}x{guide['hauteur']}:rate=30",
-                                "-f", "lavfi", "-i", "sine=frequency=220:sample_rate=48000", "-t", f"{duree:.2f}",
+                                # un son qui respire comme une voix (3 creux brefs par seconde) : un son continu serait lu comme un silence
+                                "-f", "lavfi", "-i", "aevalsrc=0.4*sin(2*PI*220*t)*(0.5+0.5*sin(2*PI*3*t)):s=48000", "-t", f"{duree:.2f}",
                                 "-c:v", "libx264", "-preset", "ultrafast", "-crf", "30", "-pix_fmt", "yuv420p",
                                 "-c:a", "aac", "-shortest", str(sortie / "prise.mp4")])
     etape("vérification du storyboard", [sys.executable, "monter.py", str(sortie), "--verifier"], cwd=MOTEUR)
@@ -51,7 +52,10 @@ def main():
         sys.exit("pas d'export")
     info = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height:format=duration",
                            "-of", "json", str(video)], capture_output=True, text=True, check=True).stdout
-    print("[essai] export :", video, json.loads(info), flush=True)
+    info = json.loads(info)
+    print("[essai] export :", video, info, flush=True)
+    if float(info["format"]["duration"]) < 30:
+        sys.exit(f"export trop court ({info['format']['duration']} s) : les morceaux ont été coupés comme des silences")
 
 
 if __name__ == "__main__":
