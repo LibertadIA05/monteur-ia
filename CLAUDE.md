@@ -30,6 +30,8 @@ Le premier montage (16/12/2026) s'est arrêté net pendant le rendu, sans messag
 
 Le numéro du ticket t'est donné. Lis-le : `gh issue view <n> --json title,body`.
 
+Dès le début, ouvre dans le ticket un commentaire de suivi : la liste des étapes ci-dessous, en cases à cocher (`gh issue comment <n> --body-file suivi.md`). Coche chaque étape finie et ajoute ce qu'elle a donné en une ligne (`gh issue comment <n> --edit-last --body-file suivi.md`). Martin suit le montage là, depuis son téléphone. La réponse de l'étape 9 est un nouveau commentaire.
+
 1. **Les prises** : celles que nomme le ticket ; sinon, les plus récentes du dossier A-roll que le dossier du jour ne contient pas encore, une par vidéo de la fiche. Reconnais-les par leur transcription (le hook), jamais par leur nom. Plusieurs prises pour une même vidéo : mets-les bout à bout dans une seule `prise.mp4` avant la transcription.
 2. **Le jour et la fiche** : le jour est celui du ticket ; sans jour, celui du tournage (nom de la prise `AAAAMMJJ_…`). Télécharge `fiche-tournage.md` du jour s'il existe : il donne l'identifiant `R-AAAAMMJJ-n`, le type, le hook prévu, le mot-clé, les repères et ce qui s'affiche. Sans fiche, numérote à partir de 1 dans l'ordre du tournage. Le hook est la première phrase dite, et le mot-clé celui qui est dit à la fin.
 3. **Prise HDR** (iPhone, `color_transfer=arib-std-b67`) : `"hdr": true` dans le guide (MODE-EMPLOI, étape 1).
