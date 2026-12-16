@@ -57,4 +57,5 @@ jobs:
             --max-turns 1
       - name: Résultat de l'action
         if: always()
-        run: echo "RESULTAT action Claude Code : ${{ steps.action.outcome }}"
+        run: |
+          echo "RESULTAT action Claude Code : ${{ steps.action.outcome }}"
