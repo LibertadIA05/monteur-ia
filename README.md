@@ -1,0 +1,42 @@
+# Monteur IA
+
+Le montage des vidéos courtes de Martin. Il tourne sur un serveur de GitHub, facturé sur les crédits API de Claude (Opus 5.5, effort xhigh), et ton PC peut rester éteint.
+
+## Monter depuis ton téléphone
+
+1. **Filme**, puis dépose tes prises dans le kDrive, dossier `03-MARKETING/Scripts contenu/Monteur IA/A-roll/`, comme aujourd'hui.
+2. **Ouvre un ticket** dans ce dépôt (appli GitHub : Issues, puis New). Le titre doit commencer par « Monte », par exemple :
+   - « Monte le 17/12 » : les prises les plus récentes, avec la fiche de tournage du jour si elle existe ;
+   - « Monte 20261215_170007_0000.mov » : cette prise-là.
+
+   Ajoute ce que tu veux dans le texte du ticket : le jour de publication, une consigne.
+3. **Le serveur monte.** Il répond dans le ticket avec :
+   - ce qui a été coupé ;
+   - tes phrases signalées ;
+   - la durée de chaque vidéo ;
+   - les planches ;
+   - le dossier du kDrive, `Instagram/jours/AAAA-MM-JJ/`, où sont la vidéo, la miniature et les légendes.
+4. **Une retouche** : réponds dans le ticket en commençant par `@claude`, par exemple « @claude enlève la carte du planning sur R-20261217-2 ».
+5. **Pour publier** : `/reels valide AAAA-MM-JJ` sur ton PC, comme aujourd'hui. La programmation reste sur le PC.
+
+## Ce qu'il y a dans le dépôt
+
+| Dossier | Contenu |
+|-|-|
+| `moteur/` | Le moteur de montage : coupes, cadrage, sous-titres, scènes, rendu, contrôle. Mode d'emploi : `moteur/MODE-EMPLOI.md`. |
+| `remotion/` | Les animations Remotion (série interview). |
+| `miniatures/` | Les couvertures. |
+| `charte/` | Les polices et les logos. |
+| `guide/` | Le guide de montage et la méthode des Reels. |
+| `outils/` | L'accès au kDrive, les planches, l'essai de rendu. |
+| `CLAUDE.md` | Les consignes du monteur. |
+
+Les vidéos ne passent jamais par GitHub : seulement par ton kDrive.
+
+## Installation (une fois)
+
+`outils/poser_secrets.ps1` pose sur GitHub la clé API Claude, la clé Mistral, le jeton kDrive et le numéro du kDrive. Rien ne s'affiche à l'écran.
+
+## Vérifier sans dépenser
+
+Chaque envoi sur `main` lance `verifier` : les tests, puis un rendu complet d'un exemple sur une prise de synthèse, sans IA.
