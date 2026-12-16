@@ -1,0 +1,25 @@
+{
+  "name": "monteur-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Animations des vidéos courtes LibertadIA (Remotion), par-dessus la plaque du moteur de montage",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "test": "node --test src/moteur/*.test.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/fonts": "4.0.549",
+    "@remotion/motion-blur": "4.0.549",
+    "@remotion/paths": "4.0.549",
+    "@remotion/transitions": "4.0.549",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.0",
+    "typescript": "5.8.3"
+  }
+}

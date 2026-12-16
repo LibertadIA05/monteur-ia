@@ -1,0 +1,274 @@
+{
+ "nom": "cv-en-attente",
+ "suffixe": "-moteur",
+ "sortie": "../../../Export/cv-en-attente-9x16-moteur.mp4",
+ "source": "prise.mp4",
+ "largeur": 2160,
+ "hauteur": 3840,
+ "visage": {
+  "z": 1.2,
+  "yf": 1420
+ },
+ "plein": {
+  "z": 1.0,
+  "yf": 1018
+ },
+ "storyboard": "storyboard.json",
+ "morceaux": [
+  {
+   "debut": 1.75,
+   "fin": 5.25,
+   "canal": "mix",
+   "cx": 1350,
+   "cy": 2140,
+   "sous_titres": [
+    [
+     1.8,
+     "Un dirigeant m'a dit qu'il avait"
+    ],
+    [
+     3.5,
+     "{O}30 CV{B} en attente."
+    ]
+   ]
+  },
+  {
+   "debut": 7.15,
+   "fin": 10.95,
+   "canal": "mix",
+   "cx": 1260,
+   "cy": 2130,
+   "sous_titres": [
+    [
+     7.2,
+     "Et qu'il en recevait {O}3 à 5{B} de plus"
+    ],
+    [
+     10.2,
+     "tous les jours."
+    ]
+   ]
+  },
+  {
+   "debut": 36.15,
+   "fin": 42.05,
+   "canal": "mix",
+   "cx": 1080,
+   "cy": 2230,
+   "sous_titres": [
+    [
+     36.2,
+     "Pendant ce temps, le {O}planning{B} tourne,"
+    ],
+    [
+     38.1,
+     "le {O}téléphone{B} n'arrête pas de sonner"
+    ],
+    [
+     40.1,
+     "et vous êtes dans la période de {O}facturation{B}."
+    ]
+   ]
+  },
+  {
+   "debut": 45.9,
+   "fin": 47.75,
+   "canal": "mix",
+   "cx": 950,
+   "cy": 2260,
+   "sous_titres": [
+    [
+     45.98,
+     "Alors, les CV {O}attendent{B}."
+    ]
+   ]
+  },
+  {
+   "debut": 51.3,
+   "fin": 54.55,
+   "canal": "mix",
+   "cx": 1110,
+   "cy": 2190,
+   "sous_titres": [
+    [
+     51.38,
+     "Le gros problème, c'est que le candidat, lui,"
+    ],
+    [
+     53.78,
+     "{O}n'attend pas{B}."
+    ]
+   ]
+  },
+  {
+   "debut": 58.1,
+   "fin": 59.245,
+   "canal": "mix",
+   "cx": 1170,
+   "cy": 2090,
+   "sous_titres": [
+    [
+     58.18,
+     "Un CV qui attend"
+    ]
+   ]
+  },
+  {
+   "debut": 59.7,
+   "fin": 64.65,
+   "canal": "mix",
+   "cx": 1170,
+   "cy": 2090,
+   "sous_titres": [
+    [
+     59.75,
+     "{O}plus de 3 jours{B},"
+    ],
+    [
+     60.98,
+     "c'est une auxiliaire qui est partie ailleurs"
+    ],
+    [
+     63.58,
+     "chez la {O}concurrence{B}."
+    ]
+   ]
+  },
+  {
+   "debut": 70.7,
+   "fin": 76.35,
+   "canal": "mix",
+   "cx": 1170,
+   "cy": 2090,
+   "sous_titres": [
+    [
+     70.78,
+     "Vous cherchez des auxiliaires {O}toute l'année{B},"
+    ],
+    [
+     73.08,
+     "mais celles qui sont dans votre {O}boîte mail{B}"
+    ],
+    [
+     74.78,
+     "attendent toujours votre réponse."
+    ]
+   ]
+  },
+  {
+   "debut": 82.55,
+   "fin": 87.9,
+   "canal": "mix",
+   "cx": 1350,
+   "cy": 2100,
+   "sous_titres": [
+    [
+     82.62,
+     "Et tout ça, ce n'est pas un problème de volonté,"
+    ],
+    [
+     84.72,
+     "ce n'est pas de votre faute même,"
+    ],
+    [
+     86.22,
+     "c'est un problème de {O}temps{B}."
+    ]
+   ]
+  },
+  {
+   "debut": 118.9,
+   "fin": 122.42,
+   "canal": "mix",
+   "cx": 1050,
+   "cy": 2100,
+   "sous_titres": [
+    [
+     118.99,
+     "Donc voici la liste des tâches"
+    ],
+    [
+     120.89,
+     "qui peuvent être faites {O}sans vous{B}."
+    ]
+   ]
+  },
+  {
+   "debut": 126.1,
+   "fin": 126.85,
+   "canal": "mix",
+   "cx": 1230,
+   "cy": 2100,
+   "sous_titres": [
+    [
+     126.19,
+     "On a par exemple"
+    ]
+   ]
+  },
+  {
+   "debut": 127.85,
+   "fin": 133.05,
+   "canal": "mix",
+   "cx": 1230,
+   "cy": 2100,
+   "sous_titres": [
+    [
+     127.89,
+     "le {O}premier appel{B} de qualification,"
+    ],
+    [
+     129.59,
+     "les {O}relances{B}"
+    ],
+    [
+     130.69,
+     "et les relances documentaires."
+    ]
+   ]
+  },
+  {
+   "debut": 141.2,
+   "fin": 148.25,
+   "canal": "mix",
+   "cx": 1290,
+   "cy": 2120,
+   "sous_titres": [
+    [
+     141.29,
+     "Tout ça peut se faire sans vous"
+    ],
+    [
+     143.19,
+     "pendant que vous vous focalisez"
+    ],
+    [
+     144.99,
+     "sur une {O}seule chose{B},"
+    ],
+    [
+     146.49,
+     "{O}l'entretien{B} avec la personne."
+    ]
+   ]
+  },
+  {
+   "debut": 156.2,
+   "fin": 161.85,
+   "canal": "mix",
+   "cx": 1320,
+   "cy": 2140,
+   "plein_ecran": true,
+   "sous_titres": [
+    [
+     156.26,
+     "Du coup, je serais curieux de savoir chez vous,"
+    ],
+    [
+     158.56,
+     "combien de CV attendent votre réponse depuis ce matin ?"
+    ]
+   ]
+  }
+ ]
+}

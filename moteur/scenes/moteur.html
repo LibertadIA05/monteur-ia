@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url("../../charte/Poppins-Bold.ttf")}
+@font-face{font-family:Poppins;font-weight:600;src:url("../../charte/Poppins-SemiBold.ttf")}
+@font-face{font-family:Inter;font-weight:100 900;src:url("../../charte/Inter-Variable.ttf")}
+:root{--h:1150px;--o:#F6742B;--a:#1E293B;--t:#334155;--g:#64748B;--l:#CBD5E1;--f:#F1F5F9;--fond:#F8FAFC}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:Inter,sans-serif;color:var(--t)}
+#haut{position:absolute;left:0;top:0;width:1080px;height:var(--h);background:var(--fond);overflow:hidden}
+.scene{position:absolute;inset:0;padding:120px 72px 0;display:none}
+h1{font:700 86px/1.1 Poppins;color:var(--a);letter-spacing:-1.5px}
+h1 em{font-style:normal;color:var(--o)}
+.carte{background:#fff;border-radius:24px;box-shadow:0 10px 25px rgba(15,23,42,.12);padding:32px}
+.lab{font:600 40px/1.2 Poppins;color:var(--a)}
+.pet{font:500 32px/1.3 Inter;color:var(--g)}
+.lig{height:18px;border-radius:9px;background:var(--l);margin:16px 0}
+.titrebox{position:relative;display:grid}.titrebox>h1{grid-area:1/1}
+.zone{margin-top:40px;display:flex;flex-direction:column;gap:26px}
+.bloc{flex:none}
+#question{position:absolute;left:0;top:0;width:1080px;height:var(--h);background:var(--fond);padding:120px 72px 0;display:none}
+#question .etiquette{display:inline-block;background:var(--a);color:#fff;border-radius:12px;padding:10px 24px;font:600 36px/1.2 Poppins;margin-bottom:44px}
+#question .texte{font:700 68px/1.22 Poppins;letter-spacing:-1px;color:#94A3B8}
+#barre{position:absolute;left:0;top:calc(var(--h) - 4px);height:8px;background:var(--o)}
+#st{position:absolute;left:0;width:1080px;top:calc(var(--h) - 34px);display:none;justify-content:center}
+#st>div{background:var(--a);border-radius:12px;padding:8px 18px;font:700 42px/1.15 Poppins;color:#fff;white-space:nowrap;letter-spacing:.3px}
+#st span{display:inline-block;margin:0 6px}
+#anneauBox{position:absolute;left:0;top:0;width:1080px;height:var(--h);overflow:hidden;pointer-events:none}
+#cadre{position:absolute;display:none;border-radius:36px;box-shadow:0 0 0 2400px #F8FAFC;pointer-events:none}
+#stp{position:absolute;left:0;width:1080px;top:1219px;display:none;justify-content:center;transform:translateY(-50%);pointer-events:none}
+#stp>div{font:700 80px/1.15 Poppins;color:#fff;text-align:center;white-space:nowrap;text-shadow:0 4px 18px rgba(15,23,42,.45),0 1px 3px rgba(15,23,42,.55)}
+#stp span{display:inline-block;margin:0 .14em}
+#anneau{position:absolute;border:7px solid var(--o);border-radius:50%;display:none}
+#balai{position:absolute;top:0;height:1920px;width:360px;background:var(--o);display:none}
+#logo{position:absolute;left:48px;top:90px;background:#fff;border-radius:16px;padding:16px 22px;display:none}
+#logo img{height:44px;display:block}
+#action{position:absolute;left:0;width:1080px;top:1560px;display:none;justify-content:center}
+#action>div{background:#fff;border-radius:24px;padding:30px 44px;font:700 64px/1.15 Poppins;color:var(--a);max-width:940px;text-align:center}
+#action em{font-style:normal;color:var(--o)}
+#calhook{position:absolute;left:70px;top:150px;width:270px;height:300px;display:none;transform-origin:50% 0;filter:drop-shadow(0 14px 30px rgba(15,23,42,.35))}
+#calhook .page{position:absolute;inset:0;background:#fff;border-radius:28px;overflow:hidden;text-align:center;transform-origin:20% 0}
+#calhook .mois{background:var(--o);color:#fff;font:700 34px/1 Poppins;letter-spacing:2px;padding:34px 0 18px;text-transform:uppercase}
+#calhook .num{font:700 150px/1 Poppins;color:var(--a);margin-top:12px;letter-spacing:-4px}
+#calhook .js{font:600 30px/1 Inter;color:var(--g);text-transform:uppercase;letter-spacing:3px;margin-top:4px}
+#calhook .anneaux{position:absolute;left:0;right:0;top:-20px;display:flex;justify-content:space-around;padding:0 54px}
+#calhook .anneaux i{display:block;width:18px;height:48px;border-radius:9px;background:var(--a)}
+</style></head><body>
+<div id="cadre"></div><div id="haut"></div><div id="anneauBox"><div id="anneau"></div></div><div id="question"><div class="etiquette">La question</div><div class="texte"></div></div><div id="barre"></div><div id="st"></div><div id="stp"><div></div></div>
+<div id="logo"><img src="../../charte/logo-sombre.png"></div>
+<div id="action"><div></div></div><div id="balai"></div>
+<script>
+// Rendu pur : rendre(t) ne dépend que de t, chaque image se calcule seule.
+const $=s=>document.querySelector(s), bridage=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const doux=x=>{x=bridage(x);return 1-Math.pow(1-x,3)}, rebond=x=>{x=bridage(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+let TL=null, MOTS=[], QUESTION=[], RENDUS=[], FAITS=[], BORNE=0, TROUS=[];
+const EVENEMENTS={impacts:[],clics:[]};
+// Temps de sortie d'une suite de mots du clip : T("une agence"), mots séparés comme dans le sous-titre ; l'apostrophe colle les mots.
+function T(phrase,rang=0){const q=phrase.split(" ").map(norm);let n=0;
+  for(let i=0;i+q.length<=MOTS.length;i++){if(MOTS[i].t>=BORNE&&q.every((w,k)=>norm(MOTS[i+k].mot)===w)){if(n++===rang)return MOTS[i].t}}
+  throw new Error("mot introuvable : "+phrase)}
+// Vidéo fusionnée : depuis(t) limite les recherches de T aux mots dits à partir de t ; depuis(0) lève la limite.
+function depuis(t){BORNE=t}
+function apparait(el,t0,o={}){RENDUS.push({el,t0,dur:o.dur??.28,dy:o.dy??36,echelle:o.echelle??.96});if(o.clic)EVENEMENTS.clics.push(t0);return el}
+function anime(fn){FAITS.push(fn)}
+function scene(a,b,html){const s=document.createElement("div");s.className="scene";s.innerHTML=html;$("#haut").append(s);RENDUS.push({scene:s,a,b});return s}
+function chapitre(t){EVENEMENTS.impacts.push(t)}
+// Calque fixe de la zone haute (hors scènes), piloté par anime() : la barre des étapes.
+function fixe(html){const d=document.createElement("div");d.style.cssText="position:absolute;inset:0";d.innerHTML=html;$("#haut").append(d);return d}
+// La tête sort du cadre : de a à b, un trou en ellipse s'ouvre dans la zone haute, centré sur la couture ; la vidéo dessous montre la tête.
+function trou(a,b,o={}){TROUS.push({a,b,rx:o.rx??300,ry:o.ry??330,cx:o.cx??540})}
+function ouverture(t){let f=0,tr=null;for(const r of TROUS){if(t>=r.a&&t<r.b){const g=Math.min(rebond((t-r.a)/.45),doux((r.b-t)/.3));if(g>f){f=g;tr=r}}}return [f,tr]}
+// 04/12/2026 : les bornes viennent de sommes de durées d'image (n × 1/30) et ne tombent pas pile sur t = k/30 : on compare des numéros d'image.
+const IMG=t=>Math.round(t*30);
+function finAtteinte(t){return IMG(t)>=IMG(TL.fin)}
+function enPlein(t){const k=IMG(t);return !window.SANS_PLEIN&&!finAtteinte(t)&&(TL.pleins||[]).some(([a,b])=>k>=IMG(a)&&k<IMG(b))}
+function sousTitres(t){const st=$("#st"),sp=$("#stp"),plein=enPlein(t);const g=TL.groupes.find(g=>t>=g.debut&&t<g.fin);
+  st.style.display="none";sp.style.display="none";
+  if(!g||finAtteinte(t))return;
+  if(plein){ // moment plein écran : style référence, casse normale, sans boîte, pop de 0,1 s par groupe
+    sp.style.display="flex";const d=sp.firstElementChild;
+    if(sp.dataset.g!==String(g.debut)){sp.dataset.g=g.debut;d.innerHTML=g.mots.map(m=>`<span style="color:${m.cle?"var(--o)":"#fff"}">${m.mot}</span>`).join(" ")}
+    const p=bridage((t-g.debut)/.1);d.style.opacity=p;d.style.transform=`scale(${.86+.14*rebond(p)})`;return}
+  st.style.display="flex";
+  if(st.dataset.g!==String(g.debut)){st.dataset.g=g.debut;st.innerHTML="<div>"+g.mots.map(m=>`<span>${m.mot.toUpperCase()}</span>`).join("")+"</div>"}
+  [...st.querySelectorAll("span")].forEach((s,i)=>{const m=g.mots[i],dit=t>=m.t&&t<m.fin,passe=t>=m.t;
+    s.style.color=dit||(passe&&m.cle)?"var(--o)":"#fff";
+    const p=(t-m.t)/.19;s.style.transform=passe&&p<1?`scale(${.88+.12*rebond(p)})`:"none"})}
+function rendre(t){
+  // Chaque scène entre et sort en mouvement : fondu et glissement de 0,22 s aux deux bouts.
+  for(const r of RENDUS){if(r.scene){const vu=t>=r.a&&t<r.b;r.scene.style.display=vu?"block":"none";
+      if(vu){const q=doux((r.b-t)/.22);r.scene.style.opacity=q;r.scene.style.transform=`translateY(${-(1-q)*28}px)`}continue}
+    const p=doux((t-r.t0)/r.dur);
+    r.el.style.opacity=p;r.el.style.transform=`translateY(${(1-p)*r.dy}px) scale(${r.echelle+(1-r.echelle)*p})`}
+  for(const f of FAITS)f(t);
+  sousTitres(t);
+  // La question hors champ : écrite dès la première image, chaque mot se fonce quand il est dit.
+  const q=$("#question"),nq=TL.questions.findIndex(([a,z])=>t>=a&&t<z);q.style.display=nq>=0?"block":"none";
+  if(nq>=0){const [a,z]=TL.questions[nq];QUESTION=TL.groupes.filter(g=>g.question&&g.debut>=a-.01&&g.debut<z).flatMap(g=>g.mots);
+    const tx=q.querySelector(".texte");if(tx.dataset.b!==String(nq)){tx.dataset.b=nq;tx.innerHTML=QUESTION.map(m=>`<span>${m.mot}</span>`).join(" ")}
+    q.querySelectorAll("span").forEach((s,i)=>{const m=QUESTION[i];s.style.color=t>=m.t?(m.cle?"var(--o)":"var(--a)"):"#94A3B8"})}
+  const fin=finAtteinte(t),plein=enPlein(t),HZ=TL.haut||1150;
+  // Moment plein écran : coupe franche, le haut blanc disparaît, il ne reste que le visage et ses sous-titres.
+  $("#haut").style.display=fin||plein||TL.sans_scene?"none":"block";
+  const cd=$("#cadre"),C=TL.cadre;cd.style.display=C&&!fin&&!plein?"block":"none";
+  if(C){cd.style.left=C.x+"px";cd.style.top=C.y+"px";cd.style.width=C.w+"px";cd.style.height=C.h+"px";cd.style.borderRadius=C.r+"px"}
+  const [f,tr]=ouverture(t),h=$("#haut"),an=$("#anneau");
+  if(f>0&&!fin&&!plein){const rx=tr.rx*f,ry=tr.ry*f,m=`radial-gradient(ellipse ${rx}px ${ry}px at ${tr.cx}px ${HZ}px, transparent 98.5%, #000 100%)`;
+    h.style.webkitMaskImage=m;h.style.maskImage=m;
+    an.style.display="block";an.style.left=(tr.cx-rx-7)+"px";an.style.top=(HZ-ry-7)+"px";an.style.width=(2*rx+14)+"px";an.style.height=(2*ry+14)+"px"}
+  else{h.style.webkitMaskImage="none";h.style.maskImage="none";an.style.display="none"}
+  // Pendant que la tête sort (ancien mode), les sous-titres descendent sous le menton.
+  $("#st").style.top=(f>0.05?1770:HZ-34)+"px";
+  // La barre orange reste visible : sur la couture en partagé, tout en haut en plein écran.
+  $("#barre").style.display=fin||TL.sans_scene||(f>0.05&&!plein)?"none":"block";$("#barre").style.width=(1080*t/TL.fin)+"px";$("#barre").style.top=(plein?0:HZ-4)+"px";
+  $("#logo").style.display=fin?"block":"none";
+  const pa=doux((t-TL.fin-.45)/.3);$("#action").style.display=t>=TL.fin+.45?"flex":"none";
+  $("#action").style.opacity=pa;$("#action").style.transform=`translateY(${(1-pa)*30}px)`;
+  const b=$("#balai");let vu=false;if(!plein&&!TL.sans_scene)for(const c of EVENEMENTS.impacts){const p=(t-c+.15)/.3;if(p>=0&&p<=1){vu=true;b.style.left=(-360+1440*p)+"px"}}b.style.display=vu?"block":"none"}
+function demarrer(tl,sb){TL=tl;TL.questions=tl.questions||[];TL.pleins=tl.pleins||[];TL.haut=tl.haut||1150;
+  document.documentElement.style.setProperty('--h',TL.haut+'px');
+  MOTS=tl.groupes.filter(g=>!g.question).flatMap(g=>g.mots);
+  $("#action>div").innerHTML=sb.action_html;
+  monterStoryboard(sb);BORNE=0;
+  // Pas de balayage ni de clic pendant un moment plein écran (coupe franche).
+  const dansPlein=x=>TL.pleins.some(([a,b])=>x>=a&&x<b);EVENEMENTS.impacts=EVENEMENTS.impacts.filter(x=>!dansPlein(x));
+  // Balayage à la fin de la question d'ouverture, et à l'arrivée d'une question en cours de vidéo.
+  TL.questions.forEach(([d,f])=>chapitre(d===0?f:d));
+  EVENEMENTS.clics=EVENEMENTS.clics.filter(c=>c>.05&&c<TL.fin&&!dansPlein(c)&&!TL.questions.some(([d,f])=>c>=d&&c<f));rendre(0);return EVENEMENTS}
+</script>
+<script src="blocs.js"></script>
+<script src="runner.js"></script>
+</body></html>

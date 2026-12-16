@@ -1,0 +1,48 @@
+name: verifier
+# Sans IA ni clé : les tests du moteur et de Remotion, puis un rendu complet de l'exemple sur une prise de synthèse.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && ffmpeg -version | head -1
+      - name: Paquets Python et Chromium
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Tests du moteur
+        working-directory: moteur
+        run: python -m pytest tests -q
+      - name: Tests de Remotion
+        working-directory: remotion
+        run: npm ci && npm test
+      - name: Rendu complet de l'exemple
+        run: python outils/essai_rendu.py "$RUNNER_TEMP/essai"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: essai-rendu
+          path: |
+            ${{ runner.temp }}/essai/export/
+            ${{ runner.temp }}/essai/apercu.jpg
+          if-no-files-found: ignore
+          retention-days: 7

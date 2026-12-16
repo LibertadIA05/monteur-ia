@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Guide de montage</title>
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url("../charte/Poppins-Bold.ttf")}
+@font-face{font-family:Poppins;font-weight:600;src:url("../charte/Poppins-SemiBold.ttf")}
+@font-face{font-family:Inter;font-weight:100 900;src:url("../charte/Inter-Variable.ttf")}
+@page{size:A4;margin:0}
+:root{--o:#F6742B;--a:#1E293B;--t:#334155;--g:#64748B;--l:#CBD5E1;--f:#F1F5F9}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{width:210mm;height:297mm;padding:10mm 12mm 8mm;font:400 8.6pt/1.36 Inter,sans-serif;color:var(--t);overflow:hidden;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--o);padding-bottom:2.5mm}
+h1{font:700 19pt/1.1 Poppins;color:var(--a)}
+h1 em{font-style:normal;color:var(--o)}
+.sig{font-size:7.6pt;color:var(--g);margin-top:1mm}
+header img{height:9mm}
+.idee{font:600 10.2pt/1.32 Poppins;color:var(--a);margin:3mm 0}
+.haut{display:grid;grid-template-columns:34mm 1fr;gap:5mm;margin-bottom:2.5mm}
+.cadre{width:34mm;height:60.4mm;border:1px solid var(--l);border-radius:2mm;overflow:hidden;position:relative;background:#F8FAFC}
+.z-h{height:59.9%;padding:2.2mm 2mm;position:relative}
+.z-h b{font:700 7.4pt/1.1 Poppins;color:var(--a);display:block}
+.z-h b i{font-style:normal;color:var(--o)}
+.carte{background:#fff;border-radius:1mm;box-shadow:0 1px 3px rgba(15,23,42,.18);margin-top:1.6mm;padding:1.2mm}
+.carte span{display:block;height:1mm;background:var(--l);border-radius:1mm;margin:.7mm 0}
+.carte span.o{background:var(--o);width:62%}
+.pos{position:absolute;right:1.3mm;top:1.3mm;width:3.2mm;height:3.2mm;border-radius:50%;background:var(--o);color:#fff;font:700 5.5pt/3.2mm Poppins;text-align:center}
+.z-b{height:40.1%;background:#475569;position:relative;color:#fff;font:600 6.2pt Inter;display:flex;align-items:center;justify-content:center}
+.st{position:absolute;left:50%;top:59.9%;transform:translate(-50%,-62%);background:var(--a);color:#fff;font:700 5.3pt/1 Poppins;padding:1mm 1.3mm;border-radius:.8mm;white-space:nowrap;z-index:2}
+.st i{font-style:normal;color:var(--o)}
+.barre{position:absolute;left:0;top:59.9%;height:.7mm;width:42%;background:var(--o);z-index:1}
+.regle-cadre{display:flex;flex-direction:column;justify-content:center}
+h2{font:700 9.6pt/1.2 Poppins;color:var(--a);margin-bottom:1mm}
+h2 span{color:var(--o)}
+ul{list-style:none}
+li{padding-left:3mm;position:relative;margin-bottom:.55mm}
+li:before{content:"";position:absolute;left:0;top:1.5mm;width:1.3mm;height:1.3mm;border-radius:50%;background:var(--o)}
+strong{font-weight:650;color:var(--a)}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:2.6mm 6mm}
+.bloc{break-inside:avoid}
+table{width:100%;border-collapse:collapse;font-size:8pt}
+td,th{padding:.65mm 1.5mm;border-bottom:1px solid var(--f);text-align:left;vertical-align:top}
+th{font-weight:650;color:var(--a);width:27%}
+.non{margin-top:2.6mm;background:var(--f);border-radius:1.6mm;padding:2mm 3mm}
+.non h2{margin-bottom:.6mm}
+footer{margin-top:auto;padding-top:1.8mm;border-top:1px solid var(--l);font-size:7.3pt;color:var(--g);display:flex;justify-content:space-between;gap:6mm}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Mon guide de <em>montage</em></h1>
+    <div class="sig">Martin Schappler, fondateur de LibertadIA · Vidéos verticales, LinkedIn d'abord · Version du 28/11/2026</div>
+  </div>
+  <img src="../charte/logo-sombre.png" alt="LibertadIA">
+</header>
+
+<p class="idee">Mes vidéos montrent ce que je dis, au moment où je le dis. Du rythme, pas du bruit. Un dirigeant d'agence comprend en une seconde et reste jusqu'au bout.</p>
+
+<div class="haut">
+  <div class="cadre">
+    <div class="z-h">
+      <b>Le planning<br><i>déborde</i></b>
+      <span class="pos">1</span>
+      <div class="carte"><span class="o"></span><span></span><span></span></div>
+      <div class="carte"><span></span><span></span></div>
+    </div>
+    <div class="barre"></div>
+    <div class="st">MON <i>PLANNING</i> DÉBORDE</div>
+    <div class="z-b">mon visage</div>
+  </div>
+  <div class="regle-cadre">
+    <h2>Le cadre, <span>toujours le même</span></h2>
+    <ul>
+      <li><strong>1080 x 1920, 30 images/s.</strong> Moitié-moitié : le haut (960 px) raconte, le bas (960 px) me montre. Et, par moments, rien que moi en plein écran.</li>
+      <li><strong>Ma tête n'est jamais coupée.</strong> Toujours entière, avec de l'air au-dessus des cheveux et le menton dégagé. Si l'image doit rétrécir pour la garder entière, elle se pose dans une carte aux coins arrondis. Aucun zoom : le recadrage suit seulement ma tête d'un morceau à l'autre.</li>
+      <li><strong>Le fond est blanc et net,</strong> <code>#F8FAFC</code>, sans texture. Cartes blanches, coins arrondis, ombre douce.</li>
+      <li><strong>L'orange <code>#F6742B</code> est le seul accent.</strong> Jamais plus de 10 % de la surface, 1 ou 2 mots par titre.</li>
+      <li><strong>Poppins Bold pour les titres, Inter pour les petits textes.</strong> Titres alignés à gauche. Rien d'autre.</li>
+      <li><strong>Mon logo, 44 px de haut,</strong> en haut à gauche sur le plan de fin. Pas d'intro, pas de générique.</li>
+      <li><strong>Une barre orange fine</strong> avance sur la couture entre les deux zones : on voit qu'il reste peu de temps.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="grille">
+  <div class="bloc">
+    <h2>Le haut, <span>une scène par clip</span></h2>
+    <ul>
+      <li><strong>Chaque idée dite apparaît à l'écran.</strong> Un élément nouveau toutes les 2 secondes au plus, en mouvement au moins 60 % du temps.</li>
+      <li><strong>Des pictogrammes dessinés pour chaque vidéo,</strong> d'après ma phrase : un mètre ruban pour le sur-mesure, des briques pour « on construit ». Jamais une icône passe-partout.</li>
+      <li><strong>Des images du terrain :</strong> un planning qui déborde, une facture qui se remplit, un téléphone qui sonne, une heure récupérée.</li>
+      <li><strong>Le mouvement vient d'ici :</strong> texte mot à mot, compteurs, cartes qui s'empilent, cadre qui glisse vers la phrase utile, surlignée en orange.</li>
+      <li><strong>Une pastille numérotée orange</strong> dès que je donne une liste.</li>
+      <li><strong>Une pause plein écran toutes les 10 secondes environ.</strong> Sur une phrase courte et forte, le haut disparaît d'une coupe franche : il ne reste que moi. Jamais d'ouverture dans le haut pour faire dépasser ma tête.</li>
+    </ul>
+  </div>
+  <div class="bloc">
+    <h2>Les sous-titres, <span>ma signature</span></h2>
+    <ul>
+      <li><strong>Sur la couture,</strong> centrés. Poppins Bold, capitales, blanc, dans une boîte ardoise <code>#1E293B</code>.</li>
+      <li><strong>2 ou 3 mots à la fois,</strong> calés au mot près sur ma voix.</li>
+      <li><strong>Le mot dit passe en orange,</strong> avec un petit rebond, puis redevient blanc. Le mot clé reste orange.</li>
+      <li><strong>Mes mots exacts,</strong> relus sur le transcript. On ne réécrit pas ce que j'ai dit.</li>
+      <li><strong>En plein écran, d'autres sous-titres :</strong> 1 à 3 mots, Poppins Bold blanc, en casse normale, sans boîte, au centre vers les deux tiers de la hauteur, avec une ombre douce. Le mot clé reste orange.</li>
+      <li><strong>Pas de sous-titre</strong> sur le plan de fin : seule l'action est écrite.</li>
+    </ul>
+  </div>
+  <div class="bloc">
+    <h2>Le rythme, <span>sans me presser</span></h2>
+    <ul>
+      <li><strong>Le hook en vitesse x1,25,</strong> même hauteur de voix, pour accrocher plus vite. Ensuite, ma voix garde sa vitesse.</li>
+      <li><strong>Aucune pause de plus de 0,25 s.</strong> Hésitations et apartés coupés, jamais dans un mot, fondu de 12 ms.</li>
+      <li><strong>Le titre est là dès la première image.</strong> L'accroche se comprend en une seconde.</li>
+      <li><strong>30 à 60 secondes.</strong> Accroche, idée, exemple concret, conséquence, action.</li>
+      <li><strong>La question posée hors champ reste.</strong> On l'entend en ouverture, et elle s'écrit en haut au moment où elle est dite.</li>
+    </ul>
+  </div>
+  <div class="bloc">
+    <h2>Le son, <span>ma voix devant</span></h2>
+    <ul>
+      <li><strong>Une montée de suspense sous le hook,</strong> sur toutes les vidéos : « Suspense Rise », calée sur tout le hook : elle part avec ma première phrase et culmine sur la dernière syllabe du hook, environ 13 dB sous ma voix. Elle donne envie dès la première phrase.</li>
+      <li><strong>Ensuite, pas de musique.</strong> Ma voix, puis les bruitages.</li>
+      <li><strong>Un impact grave</strong> à chaque changement de chapitre, avec un balayage de la barre orange sur tout l'écran (0,3 s).</li>
+      <li><strong>Un clic léger</strong> sur les apparitions importantes. Pas sur toutes. Toujours nettement sous ma voix.</li>
+      <li><strong>Le niveau final :</strong> -14 LUFS, crêtes à -1,5 dB.</li>
+      <li><strong>Des sons libres d'usage commercial,</strong> licence notée à côté du projet.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="grille" style="margin-top:2.6mm">
+  <div class="bloc">
+    <h2>La fin, <span>une seule action</span></h2>
+    <p style="margin-bottom:1mm">Les 4 à 6 dernières secondes passent en plein écran sur mon visage, l'action écrite dans le tiers bas.</p>
+    <table>
+      <tr><th>Conversion</th><td>Rendez-vous : « Le lien est en premier commentaire. » Sur LinkedIn seulement : si la vidéo part aussi sur Instagram et TikTok, où un lien ne se clique pas en commentaire, « Commente DIAGNOSTIC. »</td></tr>
+      <tr><th>Démo</th><td>« Commente AGENT » (TelSAP) ou « Commente EVAL » (EvalFlow). Je réponds en message avec le lien de la démo.</td></tr>
+      <tr><th>Tous les autres</th><td>« Commente DIAGNOSTIC. » C'est moi qui réponds en message.</td></tr>
+    </table>
+  </div>
+  <div class="bloc">
+    <h2>Avant d'exporter, <span>5 contrôles</span></h2>
+    <ul>
+      <li>Son coupé : la vidéo se comprend-elle ?</li>
+      <li>Chaque chiffre à l'écran est-il dit par moi ou sourcé ?</li>
+      <li>Ma tête, le texte et l'action sont-ils hors des boutons de LinkedIn ?</li>
+      <li>Y a-t-il une seule action ?</li>
+      <li>Ça passe le test : est-ce que je dirais ça, avec ces mots ?</li>
+    </ul>
+  </div>
+</div>
+
+<div class="non">
+  <h2>Ce que je ne fais <span>jamais</span></h2>
+  <p>Inventer un chiffre, un client, un témoignage ou un résultat. Montrer un vrai nom de client ou de bénéficiaire. Imiter l'écran ou le logo de Ximi, d'Ogust ou d'un réseau social : mes écrans sont des schémas. Afficher de faux compteurs. Coller un robot ou un cerveau lumineux. Reprendre le fond, la police ou les gimmicks d'un autre créateur.</p>
+</div>
+
+<footer>
+  <span>Méthode tirée de l'analyse de reels de référence : <code>Références/Analyse-references.md</code>.</span>
+  <span>Tout changement de style passe par ce guide.</span>
+</footer>
+</body>
+</html>

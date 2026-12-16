@@ -1,0 +1,51 @@
+{
+ "version": 1,
+ "commentaire": "Reproduit à peu près la vidéo « 30 CV en attente » (CV-en-attente-2026-11-19/scenes/cv.js).",
+ "action": {"question": "Combien de CV attendent votre réponse depuis ce matin ?", "avant": "Dites-le-moi en", "mot": "commentaire", "apres": "."},
+ "chapitres": [
+  {"titre": "*30 CV*|en attente.", "titre_taille": 96,
+   "blocs": [
+    {"bloc": "grille_icones", "icone": "cv", "nombre": 30, "supplement": 5, "jusqua": "30 CV en attente", "supplement_quand": "3 à 5"},
+    {"bloc": "pastille", "texte": "+3 à 5 tous les jours", "quand": "3 à 5", "clic": true}
+   ]},
+  {"debut": "pendant ce temps", "titre": "Pendant|ce *temps*…",
+   "blocs": [
+    {"bloc": "cartes", "items": [
+      {"texte": "Le planning tourne", "icone": "planning", "quand": "le planning tourne", "clic": true},
+      {"texte": "Le téléphone sonne", "icone": "tel", "quand": "le téléphone", "sonne": true},
+      {"texte": "La facturation", "icone": "facture", "quand": "période de facturation"}]},
+    {"bloc": "cartes", "items": [
+      {"texte": "Les CV attendent", "icone": "sablier", "quand": "alors les cv attendent", "tourne": true, "clic": true}]}
+   ]},
+  {"debut": "le gros problème", "titre": "Le candidat, lui,|n'*attend pas*.",
+   "trou": {"jusqua": "un cv qui attend"},
+   "blocs": [
+    {"bloc": "frise", "quand": "un cv qui attend", "jalons": [{"texte": ""}, {"texte": ""}, {"texte": "3 jours"}], "pion": "cv",
+     "depart": "un cv qui attend", "arrivee": "plus de 3 jours", "sortie": "partie ailleurs"},
+    {"bloc": "cartes", "items": [
+      {"texte": "Partie ailleurs", "soustexte": "chez la concurrence", "icone": "personne", "accent": true, "quand": "partie ailleurs", "clic": true}]}
+   ]},
+  {"debut": "vous cherchez", "titre": "Vous cherchez|toute l'*année*.", "impact": false,
+   "blocs": [
+    {"bloc": "calendrier", "mode": "annee", "legende": "Des auxiliaires, chaque mois", "points": "toute l'année"},
+    {"bloc": "cartes", "items": [{"texte": "Votre boîte mail", "icone": "enveloppe", "quand": "votre boîte mail"}]},
+    {"bloc": "cartes", "items": [{"texte": "Elles attendent toujours", "icone": "sablier", "quand": "attendent toujours", "clic": true}]}
+   ]},
+  {"debut": "et tout ça ce n'est pas", "titre": "Un problème|de *temps*.", "impact": false,
+   "blocs": [
+    {"bloc": "comparaison",
+     "gauche": {"texte": "Volonté", "soustexte": "Pas de votre faute", "soustexte_quand": "pas de votre faute", "barre": "de volonté"},
+     "droite": {"texte": "Temps", "icone": "horloge", "quand": "un problème de temps"}}
+   ]},
+  {"debut": "donc voici", "titre": "Ce qui peut se faire|*sans vous*.", "titre_taille": 72,
+   "blocs": [
+    {"bloc": "liste", "quand": "la liste des tâches", "items": [
+      {"texte": "Le premier appel de qualification", "quand": "le premier appel"},
+      {"texte": "Les relances", "quand": "les relances"},
+      {"texte": "Les relances documentaires", "quand": "les relances documentaires"}]},
+    {"bloc": "pastille", "texte": "Sans vous", "fond": "a", "quand": "tout ça peut se faire"},
+    {"bloc": "cartes", "items": [
+      {"texte": "L'entretien", "soustexte": "Vous, une seule chose", "icone": "personne", "sombre": true, "quand": "une seule chose", "clic": true}]}
+   ]}
+ ]
+}
