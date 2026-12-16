@@ -1,6 +1,9 @@
 name: monter
 # Un ticket dont le titre commence par « Monte » lance le montage ; un commentaire avec @claude lance une retouche.
-# Claude Code (Opus 5.5, effort xhigh) sur les crédits API ; transcription par Whisper sur le serveur, sans clé ; consignes : CLAUDE.md.
+# Claude Code lancé directement (Opus 5.5, effort xhigh), sur la clé ANTHROPIC_API_KEY ; transcription par Whisper sur le serveur.
+# Pas l'action claude-code-action : le 16/12/2026, ses appels étaient refusés (« Credit balance is too low ») avec la même clé,
+# le même modèle et le même effort qui passaient par Claude Code lancé directement (essai-cle.yml).
+# Le texte du ticket et des commentaires n'entre jamais dans la consigne : seulement leur numéro.
 on:
   issues:
     types: [opened]
@@ -10,17 +13,20 @@ on:
 permissions:
   contents: write
   issues: write
-  pull-requests: write
-  id-token: write
-  actions: read
 
 concurrency:
   group: montage-${{ github.event.issue.number }}
   cancel-in-progress: false
 
+env:
+  CLAUDE_CODE: "@anthropic-ai/claude-code@2.1.348"
+
 jobs:
   monter:
-    if: github.event_name == 'issues' && startsWith(github.event.issue.title, 'Monte') && github.actor == github.repository_owner
+    if: >-
+      (github.event_name == 'issues' && startsWith(github.event.issue.title, 'Monte')
+       || github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude'))
+      && github.actor == github.repository_owner
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
@@ -31,70 +37,42 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: whisper-large-v3-turbo
-      - name: Modèle Whisper (transcription sur le serveur)
-        run: python -c "import sys; sys.path.insert(0, 'moteur'); import voix; voix._whisper(voix.MODELE_WHISPER)"
-      - uses: anthropics/claude-code-action@v1
-        with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          github_token: ${{ github.token }}
-          show_full_output: true
-          track_progress: true
-          prompt: |
-            Lis CLAUDE.md, puis fais le montage du ticket n° ${{ github.event.issue.number }}
-            (section « Un ticket « Monte … » »). Lis le ticket avec gh. Réponds dans le ticket avec gh issue comment.
-          claude_args: |
-            --model claude-opus-5-5
-            --effort xhigh
-            --max-turns 400
-            --allowedTools "Bash,Read,Write,Edit,Glob,Grep,Agent,TodoWrite"
-          settings: |
-            {"env": {
-              "KDRIVE_TOKEN": "${{ secrets.KDRIVE_TOKEN }}",
-              "KDRIVE_ID": "${{ vars.KDRIVE_ID }}",
-              "KDRIVE_RACINE": "${{ vars.KDRIVE_RACINE }}",
-              "GH_TOKEN": "${{ github.token }}",
-              "BASH_DEFAULT_TIMEOUT_MS": "1800000",
-              "BASH_MAX_TIMEOUT_MS": "3600000"
-            }}
-      - name: Mémoire et disque pendant le montage
-        if: always()
+      - name: Modèle Whisper et Claude Code
         run: |
-          tail -n 80 "$RUNNER_TEMP/ressources.log" || true
-          sudo dmesg 2>/dev/null | grep -iE "out of memory|killed process|oom" | tail -n 20 || true
-
-  retoucher:
-    if: github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude') && github.actor == github.repository_owner
-    runs-on: ubuntu-latest
-    timeout-minutes: 240
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/renforcer
-      - uses: ./.github/actions/preparer
-      - uses: actions/cache@v6
-        with:
-          path: ~/.cache/huggingface
-          key: whisper-large-v3-turbo
-      - name: Modèle Whisper (transcription sur le serveur)
-        run: python -c "import sys; sys.path.insert(0, 'moteur'); import voix; voix._whisper(voix.MODELE_WHISPER)"
-      - uses: anthropics/claude-code-action@v1
-        with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          github_token: ${{ github.token }}
-          show_full_output: true
-          claude_args: |
-            --model claude-opus-5-5
-            --effort xhigh
-            --max-turns 400
-            --allowedTools "Bash,Read,Write,Edit,Glob,Grep,Agent,TodoWrite"
-          settings: |
-            {"env": {
-              "KDRIVE_TOKEN": "${{ secrets.KDRIVE_TOKEN }}",
-              "KDRIVE_ID": "${{ vars.KDRIVE_ID }}",
-              "KDRIVE_RACINE": "${{ vars.KDRIVE_RACINE }}",
-              "GH_TOKEN": "${{ github.token }}",
-              "BASH_DEFAULT_TIMEOUT_MS": "1800000",
-              "BASH_MAX_TIMEOUT_MS": "3600000"
-            }}
+          python -c "import sys; sys.path.insert(0, 'moteur'); import voix; voix._whisper(voix.MODELE_WHISPER)"
+          npm install -g --no-audit --no-fund "$CLAUDE_CODE" > /dev/null
+          claude --version
+      - name: Montage par Claude (Opus 5.5, effort xhigh)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          KDRIVE_TOKEN: ${{ secrets.KDRIVE_TOKEN }}
+          KDRIVE_ID: ${{ vars.KDRIVE_ID }}
+          KDRIVE_RACINE: ${{ vars.KDRIVE_RACINE }}
+          GH_TOKEN: ${{ github.token }}
+          BASH_DEFAULT_TIMEOUT_MS: "1800000"
+          BASH_MAX_TIMEOUT_MS: "3600000"
+          TICKET: ${{ github.event.issue.number }}
+          COMMENTAIRE: ${{ github.event.comment.id }}
+        run: |
+          if [ -n "$COMMENTAIRE" ]; then
+            consigne="Lis CLAUDE.md, puis fais la retouche demandée dans le commentaire n° $COMMENTAIRE du ticket n° $TICKET (section « Un commentaire « @claude » »). Lis ce commentaire avec : gh api repos/$GITHUB_REPOSITORY/issues/comments/$COMMENTAIRE --jq .body"
+          else
+            consigne="Lis CLAUDE.md, puis fais le montage du ticket n° $TICKET (section « Un ticket « Monte … » »)."
+          fi
+          claude -p "$consigne" --model claude-opus-5-5 --effort xhigh --max-turns 400 \
+            --allowedTools "Bash,Read,Write,Edit,Glob,Grep,Agent,TodoWrite" \
+            --output-format stream-json --verbose | tee "$RUNNER_TEMP/claude.jsonl"
+      - name: Bilan de Claude (coût, durée, tours)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TICKET: ${{ github.event.issue.number }}
+        run: |
+          [ -f "$RUNNER_TEMP/claude.jsonl" ] || { echo "pas de journal de Claude"; exit 0; }
+          if ! ligne=$(python outils/bilan_claude.py "$RUNNER_TEMP/claude.jsonl"); then
+            gh issue comment "$TICKET" --body "Montage arrêté. $ligne [Journal](https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
+          fi
+          echo "$ligne"
       - name: Mémoire et disque pendant le montage
         if: always()
         run: |
