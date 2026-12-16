@@ -4,11 +4,13 @@ import {interpolate, useCurrentFrame} from 'remotion';
 import {C} from '../moteur/charte.ts';
 import {avance} from './ressorts.ts';
 
-export type DefPicto = {traits: string[]; accents?: string[]; pleins?: string[]};
+/** vb : taille du viewBox (100 pour les pictos dessinés ici, 24 pour Lucide) ; trait : épaisseur propre au picto, en unités de son viewBox. */
+export type DefPicto = {traits: string[]; accents?: string[]; pleins?: string[]; vb?: number; trait?: number};
 
 /**
  * Pictogramme dessiné en direct : chaque trait se trace (0,45 s, décalés de 3 images), puis les accents orange,
- * puis les formes pleines (orange, fondu). Trait ardoise #1E293B, bouts arrondis, viewBox 100 x 100.
+ * puis les formes pleines (orange, fondu). Trait ardoise #1E293B, bouts arrondis, viewBox 100 x 100 (24 pour Lucide, motion/lucide.ts).
+ * `epaisseur` en unités de 100 ; sans elle, l'épaisseur du picto (`trait`), sinon 4,5.
  */
 export const Picto: React.FC<{
 	def: DefPicto;
@@ -18,8 +20,10 @@ export const Picto: React.FC<{
 	epaisseur?: number;
 	couleur?: string;
 	style?: React.CSSProperties;
-}> = ({def, quand, taille, duree = 14, epaisseur = 4.5, couleur = C.ardoise, style}) => {
+}> = ({def, quand, taille, duree = 14, epaisseur, couleur = C.ardoise, style}) => {
 	const frame = useCurrentFrame();
+	const vb = def.vb ?? 100;
+	const largeurTrait = epaisseur !== undefined ? (epaisseur * vb) / 100 : (def.trait ?? (4.5 * vb) / 100);
 	const n = def.traits.length;
 	const debutAccents = quand + n * 3 + Math.round(duree * 0.6);
 	const debutPleins = debutAccents + (def.accents?.length ?? 0) * 3 + Math.round(duree * 0.5);
@@ -35,7 +39,7 @@ export const Picto: React.FC<{
 				d={d}
 				fill="none"
 				stroke={coul}
-				strokeWidth={epaisseur}
+				strokeWidth={largeurTrait}
 				strokeLinecap="round"
 				strokeLinejoin="round"
 				strokeDasharray={strokeDasharray}
@@ -44,7 +48,7 @@ export const Picto: React.FC<{
 		);
 	};
 	return (
-		<svg viewBox="0 0 100 100" width={taille} height={taille} style={{overflow: 'visible', ...style}}>
+		<svg viewBox={`0 0 ${vb} ${vb}`} width={taille} height={taille} style={{overflow: 'visible', ...style}}>
 			{def.pleins?.map((d, i) => (
 				<path
 					key={`p${i}`}

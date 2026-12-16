@@ -13,6 +13,7 @@ Usage (depuis moteur/) :
 Le guide.json est celui du moteur (MODE-EMPLOI.md) ; la scène est écrite en React dans <projet>/src/videos/<id>.tsx (elle exporte « video »),
 rendue par son point d'entrée src/entrees/<id>.ts (écrit ici). Plaque et rendu passent par la file d'attente « lourd » (1 à la fois : 15 Go de mémoire)."""
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -190,9 +191,13 @@ def rendre(clip, projet, ident):
     travail.mkdir(parents=True, exist_ok=True)
     brut = travail / "remotion.mp4"
     rel = entree(projet, ident)
+    # Serveur GitHub (2 cœurs, 7 Go, 16/12/2026) : REMOTION_CONCURRENCE et REMOTION_CACHE_GO bornent la mémoire du rendu.
+    reglages = [f"--concurrency={os.environ.get('REMOTION_CONCURRENCE', '2')}"]
+    if os.environ.get("REMOTION_CACHE_GO"):
+        reglages.append(f"--offthreadvideo-cache-size-in-bytes={int(float(os.environ['REMOTION_CACHE_GO']) * 1024 ** 3)}")
     with verrou.file_attente("lourd", 1):
         subprocess.run([npx(), "remotion", "render", rel, ident, str(brut), "--codec=h264", "--crf=16", "--pixel-format=yuv420p",
-                        "--color-space=bt709", "--audio-codec=aac", "--audio-bitrate=320k", "--concurrency=2"], cwd=projet, check=True)
+                        "--color-space=bt709", "--audio-codec=aac", "--audio-bitrate=320k", *reglages], cwd=projet, check=True)
     sortie = clip["_sortie"]
     sortie.parent.mkdir(parents=True, exist_ok=True)
     if sortie.exists():  # jamais d'écrasement silencieux

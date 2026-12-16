@@ -20,6 +20,9 @@ concurrency:
 
 env:
   CLAUDE_CODE: "@anthropic-ai/claude-code@2.1.348"
+  # Rendu Remotion sur 2 cœurs et 7 Go (+ 10 Go d'appoint) : 2 onglets, 1 Go de cache pour les images de la plaque.
+  REMOTION_CONCURRENCE: "2"
+  REMOTION_CACHE_GO: "1"
 
 jobs:
   monter:

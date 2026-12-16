@@ -392,12 +392,12 @@ def main():
         return auto_tete(clip)
     travail = timeline.dossier_travail(clip, tempfile.gettempdir())
     travail.mkdir(parents=True, exist_ok=True)
+    if "--tetes" in sys.argv:  # sans storyboard : la voie Remotion n'en a pas (16/12/2026)
+        return planche_tetes(clip, None, travail)
     try:
         sb = storyboard.lire(clip["_storyboard"])
     except ValueError as e:
         sys.exit(str(e))
-    if "--tetes" in sys.argv:
-        return planche_tetes(clip, None, travail)
     # 1. chronologie (lit le son pour couper les pauses)
     tl = timeline.construire(clip, lambda m: couper_pauses(clip, m))
     tl["action"] = storyboard.action_finale(sb, clip)

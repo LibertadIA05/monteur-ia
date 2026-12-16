@@ -1,6 +1,6 @@
 # Monteur Remotion — LibertadIA
 
-Les animations des vidéos courtes, par-dessus la plaque du moteur de montage (`C:\LibertadIA\03-MARKETING\Scripts contenu\Monteur IA\moteur\`).
+Les animations des vidéos courtes, par-dessus la plaque du moteur de montage (`../moteur/`). Depuis le 16/12/2026, toutes les vidéos passent par ici (Martin : « des animations et des pictogrammes mieux faits »).
 Le moteur garde l'image et le son : coupes, pauses, cadrage de la tête, HDR vers SDR, voix, suspense sous le hook et volume. Remotion dessine le haut, les sous-titres, la barre, les changements de chapitre et le plan de fin. Le style suit le guide de montage de Martin (28/11/2026).
 Licence Remotion : gratuite pour une société de 3 personnes au plus (lue le 08/12/2026, remotion.dev/license).
 
@@ -34,7 +34,9 @@ Les mouvements disponibles dans `src/motion/` :
 - `Question` : grisée, puis remplie au fil de la voix ;
 - `Carte` : arrivée à ressort, avec un `clic` facultatif ;
 - `Pastille` : la pastille numérotée orange ;
-- `Picto` : des traits qui se dessinent ; les pictogrammes sont dans `pictos.ts`, dessinés d'après la phrase ;
+- `Picto` : des traits qui se dessinent, puis les accents orange ;
+  - **Lucide d'abord** (`lucide.ts`, 2 200 icônes au trait, licence ISC, `LICENCE-lucide.txt`) : `<Picto def={lucide('phone-call', {orange: [0, 1]})} quand={…} taille={150} />`. Chercher un nom : `node scripts/pictos.mjs <mot anglais>` ; les éléments numérotés (indices de `orange`) : `node scripts/pictos.mjs --detail <nom>` ; voir l'icône : `https://lucide.dev/icons/<nom>`. Le trait est celui de Lucide (2 sur 24) ;
+  - à la main, viewBox 100, seulement si Lucide n'a rien de juste : `pictos.ts` (série interview du 08/12) ;
 - `Horloge` : sans chiffres.
 
 Lignes rouges du guide : aucun chiffre à l'écran qui ne soit dit, aucun nom ni logo de logiciel, orange seul accent.

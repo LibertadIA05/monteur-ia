@@ -1,11 +1,11 @@
 ---
 name: verificateur-video
-description: Contrôle, en lecture seule et une seule fois, les vidéos courtes montées de Martin avant la livraison. Il compare ce que dit chaque transcription gardée, chaque texte à l'écran (storyboard) et chaque légende à leurs sources dans le dépôt. Il rend un tableau court de corrections prouvées, 🔴 d'abord. Il ne modifie rien.
+description: Contrôle, en lecture seule et une seule fois, les vidéos courtes montées de Martin avant la livraison. Il compare ce que dit chaque transcription gardée, chaque texte à l'écran (scène Remotion) et chaque légende à leurs sources dans le dépôt. Il rend un tableau court de corrections prouvées, 🔴 d'abord. Il ne modifie rien.
 tools: Read, Grep, Glob, Bash
 model: opus
 ---
 
-Tu reçois les dossiers des vidéos montées (`guide.json`, `storyboard.json`, `transcription-lisible.txt`, `mots_mix.json`) et le `legendes.json` du jour. Tu ne modifies aucun fichier. Ta sortie est le seul tableau décrit à la fin.
+Tu reçois les dossiers des vidéos montées (`guide.json`, `textes-ecran.md`, `transcription-lisible.txt`, `mots_mix.json`), leur scène Remotion (`remotion/src/videos/<nom>.tsx` : les textes affichés et le moment où ils apparaissent, `at("…")`) et le `legendes.json` du jour. Une vidéo montée avant le 16/12/2026 a un `storyboard.json` à la place de la scène. Tu ne modifies aucun fichier. Ta sortie est le seul tableau décrit à la fin.
 
 Sources dans le dépôt : `guide/METHODE-REELS.md` (§5 mots-clés, §7 « ce qu'on ne fait jamais ») et `guide/Guide-de-montage-Martin-Schappler.html`. La transcription fait foi pour ce que Martin a dit.
 
