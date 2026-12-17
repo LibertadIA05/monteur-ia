@@ -1,0 +1,126 @@
+name: essai-paralleles
+# Essai sans Claude ni crédit API du montage en trois temps (monter.yml) : un plan écrit d'après les prises données,
+# un serveur par prise (téléchargement, conversion, transcription, comme au temps 2), puis la fin qui rassemble
+# les dossiers et range les légendes. Rien n'est déposé sur le kDrive, rien n'est écrit dans un ticket.
+# Ajouté le 17/12/2026, avec le passage à un serveur par vidéo.
+on:
+  workflow_dispatch:
+    inputs:
+      prises:
+        description: prises de A-roll, séparées par des virgules
+        default: 20261215_170432_0000.mov,20261215_170850_0000.mov,20261215_171410_0000.mov,20261215_172047_0000.mov,20261215_172827_0000.mov
+
+permissions:
+  contents: read
+
+env:
+  KDRIVE_ID: ${{ vars.KDRIVE_ID }}
+  KDRIVE_RACINE: ${{ vars.KDRIVE_RACINE }}
+
+jobs:
+  plan:
+    name: 1. Le plan (sans Claude)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      videos: ${{ steps.plan.outputs.videos }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: plan
+        env:
+          PRISES: ${{ inputs.prises }}
+        run: |
+          mkdir -p travail
+          python - <<'EOF'
+          import json, os
+          prises = [p for p in os.environ["PRISES"].split(",") if p]
+          videos = [{"id": f"R-29991231-{n}", "prises": [p], "vocab": "LibertadIA,SAAD", "sujet": f"essai {n}"} for n, p in enumerate(prises, 1)]
+          json.dump({"ticket": 999, "essai": True, "videos": videos}, open("travail/plan.json", "w"), ensure_ascii=False)
+          EOF
+          videos=$(python outils/plan.py travail/plan.json)
+          echo "videos=$videos" >> "$GITHUB_OUTPUT"
+          echo "vidéos : $videos"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: plan
+          path: travail/plan.json
+          retention-days: 3
+
+  video:
+    name: 2. Prise ${{ matrix.id }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        id: ${{ fromJSON(needs.plan.outputs.videos) }}
+    env:
+      ID: ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: plan
+          path: travail
+      - uses: ./.github/actions/renforcer
+      - uses: ./.github/actions/preparer
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-large-v3-turbo
+      - name: La prise (téléchargement, conversion, transcription), comme au temps 2
+        env:
+          KDRIVE_TOKEN: ${{ secrets.KDRIVE_TOKEN }}
+        run: |
+          debut=$(date +%s)
+          python outils/preparer_prise.py --plan travail/plan.json --video "$ID"
+          echo "préparation de la prise : $(( ($(date +%s) - debut) / 60 )) min"
+      - name: Ce que Claude écrirait (simulé)
+        run: |
+          V=$(python -c "import sys; sys.path.insert(0, 'outils'); import plan; print(plan.dossier('$ID'))")
+          head -5 "$V/transcription-lisible.txt"
+          cat "$V/prise.json"
+          echo '{"ig": "essai '"$ID"'", "li": "essai", "rep_titre": "essai", "rep": "essai"}' > "$V/legende.json"
+          echo "# $ID (essai)" > "$V/livraison-video.md"
+          ffmpeg -v error -y -ss 5 -i "$V/prise.mp4" -frames:v 1 -vf scale=270:480 "$V/apercu.jpg"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: video-${{ matrix.id }}
+          path: |
+            travail/jours/*/${{ matrix.id }}/
+            !travail/jours/*/${{ matrix.id }}/**/*.mp4
+            !travail/jours/*/${{ matrix.id }}/**/*.mov
+            !travail/jours/*/${{ matrix.id }}/**/*.wav
+          if-no-files-found: warn
+          retention-days: 3
+      - name: Mémoire et disque
+        if: always()
+        run: tail -n 40 "$RUNNER_TEMP/ressources.log" || true
+
+  fin:
+    name: 3. La fin (sans Claude)
+    needs: [plan, video]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: plan
+          path: travail
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: video-*
+          path: travail/jours
+          merge-multiple: true
+      - name: Les dossiers rassemblés et les légendes rangées
+        run: |
+          find travail -type f | sort
+          paires=$(for d in travail/jours/*/R-*/; do id=$(basename "$d"); [ -f "$d/legende.json" ] && printf '%s=%s ' "$id" "$d/legende.json"; done)
+          python outils/legendes.py travail/legendes-essai.json $paires
+          cat travail/legendes-essai.json
+          python outils/plan.py travail/plan.json --depot 2999-12-31
