@@ -9,8 +9,8 @@ Le montage des vidéos courtes de Martin. Il tourne sur un serveur de GitHub, fa
    - « Monte le 17/12 » : les prises les plus récentes, avec la fiche de tournage du jour si elle existe ;
    - « Monte 20261215_170007_0000.mov » : cette prise-là.
 
-   Ajoute ce que tu veux dans le texte du ticket : le jour de publication, une consigne.
-3. **Le serveur monte.** Il répond dans le ticket avec :
+   Ajoute ce que tu veux dans le texte du ticket : le jour de publication, une consigne. Avec « (essai) » dans le titre, tout va dans `Monteur IA/Essais/`, jamais dans le dossier du jour.
+3. **Les serveurs montent**, en trois temps (depuis le 17/12/2026) : un serveur reconnaît les prises et fait le plan, puis chaque vidéo a son serveur, toutes en même temps, puis un dernier serveur range les légendes et répond. Compte environ 1 h 30 pour 5 vidéos. Le suivi, dans le ticket, coche chaque vidéo finie. La réponse donne :
    - ce qui a été coupé ;
    - tes phrases signalées ;
    - la durée de chaque vidéo ;
@@ -28,7 +28,7 @@ Le montage des vidéos courtes de Martin. Il tourne sur un serveur de GitHub, fa
 | `miniatures/` | Les couvertures. |
 | `charte/` | Les polices et les logos. |
 | `guide/` | Le guide de montage et la méthode des Reels. |
-| `outils/` | L'accès au kDrive, les planches, l'essai de rendu. |
+| `outils/` | L'accès au kDrive, le plan d'un ticket, la préparation des prises, le suivi, les légendes, les planches, la trace de Claude, l'essai de rendu. |
 | `CLAUDE.md` | Les consignes du monteur. |
 
 Les vidéos ne passent jamais par GitHub : seulement par ton kDrive.

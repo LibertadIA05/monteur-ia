@@ -1,0 +1,43 @@
+name: claude
+description: >
+  Claude Code lancé directement (Opus 5.5, effort xhigh) sur la clé de l'API, avec une trace lisible dans le journal de
+  GitHub (outils/trace_claude.py) et le journal complet dans $RUNNER_TEMP/claude-<journal>.jsonl. Le bilan et l'artefact
+  du journal se font à part (action « bilan », avec if: always()), pour tourner même si ce serveur est arrêté.
+  Pas claude-code-action : le 16/12/2026, ses appels étaient refusés (« Credit balance is too low ») avec la même clé.
+inputs:
+  consigne:
+    description: la consigne de Claude (jamais le texte d'un ticket ou d'un commentaire, seulement leurs numéros)
+    required: true
+  journal:
+    description: nom court du journal (plan, R-20261215-2, fin, retouche)
+    required: true
+  anthropic:
+    description: la clé de l'API Anthropic
+    required: true
+  kdrive:
+    description: le jeton du kDrive
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Claude Code
+      shell: bash
+      run: |
+        command -v claude > /dev/null || npm install -g --no-audit --no-fund "$CLAUDE_CODE" > /dev/null
+        claude --version
+    - name: Claude (Opus 5.5, effort xhigh)
+      shell: bash
+      env:
+        CONSIGNE: ${{ inputs.consigne }}
+        JOURNAL: ${{ inputs.journal }}
+        ANTHROPIC_API_KEY: ${{ inputs.anthropic }}
+        KDRIVE_TOKEN: ${{ inputs.kdrive }}
+        GH_TOKEN: ${{ github.token }}
+        BASH_DEFAULT_TIMEOUT_MS: "1800000"
+        BASH_MAX_TIMEOUT_MS: "3600000"
+      run: |
+        date +%s > "$RUNNER_TEMP/claude-debut"
+        claude -p "$CONSIGNE" --model claude-opus-5-5 --effort xhigh --max-turns 400 \
+          --allowedTools "Bash,Read,Write,Edit,Glob,Grep,Agent,TodoWrite" \
+          --output-format stream-json --verbose \
+          | python outils/trace_claude.py --journal "$RUNNER_TEMP/claude-$JOURNAL.jsonl"

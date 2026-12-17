@@ -1,0 +1,38 @@
+name: bilan
+description: >
+  Après Claude, même si le serveur a été arrêté : coût, durée et tours lus dans son journal (outils/bilan_claude.py),
+  un commentaire dans le ticket s'il s'est arrêté, et le journal complet gardé en artefact 14 jours.
+inputs:
+  journal:
+    description: nom court du journal, le même que pour l'action « claude »
+    required: true
+  quoi:
+    description: ce qui s'est arrêté, pour le commentaire (« Le plan », « La vidéo R-20261215-2 »…)
+    required: true
+  ticket:
+    description: numéro du ticket
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Bilan de Claude (coût, durée, tours)
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        JOURNAL: ${{ inputs.journal }}
+        QUOI: ${{ inputs.quoi }}
+        TICKET: ${{ inputs.ticket }}
+      run: |
+        f="$RUNNER_TEMP/claude-$JOURNAL.jsonl"
+        [ -f "$f" ] || { echo "pas de journal de Claude"; exit 0; }
+        debut=$(cat "$RUNNER_TEMP/claude-debut" 2>/dev/null || echo "")
+        if ! ligne=$(python outils/bilan_claude.py "$f" ${debut:+--debut "$debut"}); then
+          gh issue comment "$TICKET" --body "$QUOI : arrêté. $ligne [Journal](https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)" || true
+        fi
+        echo "$ligne"
+    - uses: actions/upload-artifact@v7
+      with:
+        name: journal-${{ inputs.journal }}
+        path: ${{ runner.temp }}/claude-${{ inputs.journal }}.jsonl
+        if-no-files-found: ignore
+        retention-days: 14

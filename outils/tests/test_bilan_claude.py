@@ -34,3 +34,14 @@ def test_bilan_d_une_erreur_de_credit(tmp_path):
 def test_bilan_sans_resultat(tmp_path):
     p = journal(tmp_path, [{"type": "system", "subtype": "init"}])
     assert bilan_claude.bilan(p) == {"ok": False, "cout": None, "minutes": None, "tours": None, "fin": "pas de résultat dans le journal"}
+
+
+def test_bilan_d_un_serveur_arrete_a_sa_limite(tmp_path):
+    """17/12/2026 : arrêté à 4 h, le bilan disait « None min, None tours, None $ »."""
+    import time
+    msg = lambda i, parent=None: {"type": "assistant", "parent_tool_use_id": parent, "message": {"id": i, "content": []}}
+    p = journal(tmp_path, [{"type": "system", "subtype": "init"}, msg("m1"), msg("m1"), msg("m2"), msg("s1", parent="toolu_x")])
+    b = bilan_claude.bilan(p, debut=time.time() - 240 * 60)
+    assert b["tours"] == 2 and 239.9 <= b["minutes"] <= 240.1 and b["cout"] is None
+    assert bilan_claude.phrase(b).startswith("Claude : arrêté (pas de résultat dans le journal) après 24")
+    assert "coût inconnu" in bilan_claude.phrase(b)

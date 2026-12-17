@@ -1,5 +1,10 @@
 name: preparer
 description: ffmpeg, Python et Chromium pour le moteur, Node et Remotion
+inputs:
+  leger:
+    description: "true : ffmpeg et Python seulement, sans Chromium ni Remotion (le plan d'un ticket)"
+    required: false
+    default: "false"
 runs:
   using: composite
   steps:
@@ -27,11 +32,15 @@ runs:
         ffmpeg -version | head -1
     - name: Paquets Python et Chromium
       shell: bash
+      env:
+        LEGER: ${{ inputs.leger }}
       run: |
         pip install -r requirements.txt
+        [ "$LEGER" = "true" ] && exit 0
         sudo -E timeout 900 env DEBIAN_FRONTEND=noninteractive "$(command -v python)" -m playwright install-deps chromium
         python -m playwright install chromium
     - name: Remotion
+      if: inputs.leger != 'true'
       shell: bash
       working-directory: remotion
       run: npm ci --no-audit --no-fund
