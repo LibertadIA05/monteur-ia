@@ -35,7 +35,7 @@ env:
 jobs:
   plan:
     name: 1. Le plan
-    if: github.event_name == 'issues' && startsWith(github.event.issue.title, 'Monte') && github.actor == github.repository_owner
+    if: github.event_name == 'issues' && startsWith(github.event.issue.title, 'Monte') && github.actor == github.repository_owner && github.event.issue.user.login == github.repository_owner
     runs-on: ubuntu-latest
     timeout-minutes: 45
     outputs:
@@ -78,7 +78,7 @@ jobs:
         with:
           name: plan
           path: travail/plan.json
-          retention-days: 14
+          retention-days: 3
       - uses: ./.github/actions/bilan
         if: always()
         with:
@@ -111,6 +111,10 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: whisper-large-v3-turbo
+      - name: La musique d'intro (kDrive ; licence inconnue, jamais dans le dépôt public)
+        env:
+          KDRIVE_TOKEN: ${{ secrets.KDRIVE_TOKEN }}
+        run: python outils/kdrive.py telecharger "03-MARKETING/Scripts contenu/Monteur IA/moteur/bruitages/suspense-rise.mp3" moteur/bruitages
       - name: La prise (téléchargement, conversion, transcription, sans Claude)
         env:
           KDRIVE_TOKEN: ${{ secrets.KDRIVE_TOKEN }}
@@ -137,7 +141,7 @@ jobs:
             !travail/jours/*/${{ matrix.id }}/**/*.mov
             !travail/jours/*/${{ matrix.id }}/**/*.wav
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 3
       - name: Suivi en cas d'arrêt
         if: failure() || cancelled()
         env:
@@ -199,7 +203,7 @@ jobs:
 
   retouche:
     name: Retouche
-    if: github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude') && github.actor == github.repository_owner
+    if: github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude') && github.actor == github.repository_owner && github.event.comment.user.login == github.repository_owner && github.event.issue.user.login == github.repository_owner && !github.event.issue.pull_request
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
@@ -210,6 +214,10 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: whisper-large-v3-turbo
+      - name: La musique d'intro (kDrive ; licence inconnue, jamais dans le dépôt public)
+        env:
+          KDRIVE_TOKEN: ${{ secrets.KDRIVE_TOKEN }}
+        run: python outils/kdrive.py telecharger "03-MARKETING/Scripts contenu/Monteur IA/moteur/bruitages/suspense-rise.mp3" moteur/bruitages
       - name: Modèle Whisper
         run: python -c "import sys; sys.path.insert(0, 'moteur'); import voix; voix._whisper(voix.MODELE_WHISPER)"
       - uses: ./.github/actions/claude

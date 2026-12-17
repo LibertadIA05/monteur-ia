@@ -53,7 +53,8 @@ class FauxGitHub:
     """Remplace gh : les commentaires du ticket en mémoire ; « perdre » simule un autre serveur qui écrit en même temps."""
 
     def __init__(self, perdre=0):
-        self.commentaires = [{"id": 1, "body": "autre chose"}, {"id": 7, "body": CORPS}]
+        self.commentaires = [{"id": 1, "body": "autre chose", "user": {"login": "LibertadIA05"}},
+                             {"id": 7, "body": CORPS, "user": {"login": "github-actions[bot]"}}]
         self.perdre, self.ecritures = perdre, 0
 
     def __call__(self, args, entree=None):
@@ -92,3 +93,12 @@ def test_sans_commentaire_de_suivi():
     gh.commentaires = [{"id": 1, "body": "autre chose"}]
     with pytest.raises(LookupError):
         suivi.mettre_a_jour("LibertadIA05/monteur-ia", 5, "R-20261215-12", "x", gh=gh, attendre=lambda: None)
+
+
+def test_un_faux_suivi_d_un_inconnu_est_ignore():
+    """Dépôt public : un inconnu qui écrit un commentaire « Suivi du montage » après le vrai ne le remplace pas."""
+    gh = FauxGitHub()
+    gh.commentaires.append({"id": 9, "body": CORPS, "user": {"login": "un-inconnu"}})
+    suivi.mettre_a_jour("LibertadIA05/monteur-ia", 5, "R-20261215-12", "55,3 s", gh=gh, attendre=lambda: None)
+    assert "[x] R-20261215-12" in gh.commentaires[1]["body"]
+    assert gh.commentaires[2]["body"] == CORPS

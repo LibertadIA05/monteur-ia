@@ -35,4 +35,4 @@ runs:
         name: journal-${{ inputs.journal }}
         path: ${{ runner.temp }}/claude-${{ inputs.journal }}.jsonl
         if-no-files-found: ignore
-        retention-days: 14
+        retention-days: 3

@@ -15,6 +15,7 @@ import sys
 import time
 
 TETE = "**Suivi du montage**"
+AUTEUR = "github-actions[bot]"  # le jeton des serveurs (GITHUB_TOKEN) écrit sous ce nom
 LIGNE = re.compile(r"^(\s*)- \[( |x)\] (.*)$")
 
 
@@ -47,7 +48,9 @@ def _attendre():
 
 def _commentaire_de_suivi(depot, ticket, gh):
     sortie = gh(["api", f"repos/{depot}/issues/{ticket}/comments", "--paginate", "--jq", ".[] | @json"])
-    trouves = [c for c in (json.loads(l) for l in sortie.splitlines() if l.strip()) if (c.get("body") or "").startswith(TETE)]
+    # dépôt public (17/12/2026) : seul le suivi écrit par les serveurs du dépôt compte, jamais celui d'un inconnu
+    trouves = [c for c in (json.loads(l) for l in sortie.splitlines() if l.strip())
+               if (c.get("body") or "").startswith(TETE) and (c.get("user") or {}).get("login") == AUTEUR]
     if not trouves:
         raise LookupError(f"pas de commentaire de suivi dans le ticket n° {ticket}")
     return trouves[-1]["id"]

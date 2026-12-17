@@ -2,6 +2,8 @@
 
 Le montage des vidéos courtes de Martin. Il tourne sur un serveur de GitHub, facturé sur les crédits API de Claude (Opus 5.5, effort xhigh), et ton PC peut rester éteint.
 
+**Dépôt public depuis le 17/12/2026**, pour que les minutes de GitHub soient gratuites (en privé : 2 000 par mois, épuisées en décembre). Tout le monde peut lire le code, les tickets et les journaux ; seuls tes tickets et tes commentaires lancent un montage, et seuls tes collaborateurs peuvent écrire ici (limite renouvelée tous les 6 mois). La musique d'intro, sous licence inconnue, n'est pas dans le dépôt : le serveur la prend sur le kDrive.
+
 ## Monter depuis ton téléphone
 
 1. **Filme**, puis dépose tes prises dans le kDrive, dossier `03-MARKETING/Scripts contenu/Monteur IA/A-roll/`, comme aujourd'hui.
@@ -39,4 +41,4 @@ Les vidéos ne passent jamais par GitHub : seulement par ton kDrive.
 
 ## Vérifier sans dépenser
 
-Chaque envoi sur `main` lance `verifier` : les tests, puis un rendu complet d'un exemple sur une prise de synthèse, sans IA.
+Chaque envoi sur `main` qui change du code lance `verifier` : les tests, puis un rendu complet d'un exemple sur une prise de synthèse, sans IA.

@@ -17,3 +17,7 @@ travail/
 *.bak-*
 .env
 !moteur/tests/donnees/*.wav
+
+# Musique d intro sous licence inconnue : jamais dans le depot (public depuis le 17/12/2026), telechargee du kDrive
+moteur/bruitages/suspense-rise.mp3
+remotion/public/sons/suspense-rise.mp3
