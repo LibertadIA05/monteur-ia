@@ -70,6 +70,12 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: whisper-large-v3-turbo
+      - name: La musique d'intro (kDrive), comme au temps 2
+        env:
+          KDRIVE_TOKEN: ${{ secrets.KDRIVE_TOKEN }}
+        run: |
+          python outils/kdrive.py telecharger "03-MARKETING/Scripts contenu/Monteur IA/moteur/bruitages/suspense-rise.mp3" moteur/bruitages
+          ffprobe -v error -show_entries format=duration -of csv=p=0 moteur/bruitages/suspense-rise.mp3
       - name: La prise (téléchargement, conversion, transcription), comme au temps 2
         env:
           KDRIVE_TOKEN: ${{ secrets.KDRIVE_TOKEN }}
