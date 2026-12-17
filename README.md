@@ -10,7 +10,7 @@ Le montage des vidéos courtes de Martin. Il tourne sur un serveur de GitHub, fa
    - « Monte 20261215_170007_0000.mov » : cette prise-là.
 
    Ajoute ce que tu veux dans le texte du ticket : le jour de publication, une consigne. Avec « (essai) » dans le titre, tout va dans `Monteur IA/Essais/`, jamais dans le dossier du jour.
-3. **Les serveurs montent**, en trois temps (depuis le 17/12/2026) : un serveur reconnaît les prises et fait le plan, puis chaque vidéo a son serveur, toutes en même temps, puis un dernier serveur range les légendes et répond. Compte environ 1 h 30 pour 5 vidéos. Le suivi, dans le ticket, coche chaque vidéo finie. La réponse donne :
+3. **Les serveurs montent**, en trois temps (depuis le 17/12/2026) : un serveur reconnaît les prises et fait le plan, puis chaque vidéo a son serveur, toutes en même temps, puis un dernier serveur range les légendes et répond. Mesuré le 17/12 sur les 5 prises du 15/12 : 16 min pour les préparer toutes en même temps (65 min à la suite avant) ; le montage d'une vidéo par Claude prenait 25 à 38 min. Le suivi, dans le ticket, coche chaque vidéo finie. La réponse donne :
    - ce qui a été coupé ;
    - tes phrases signalées ;
    - la durée de chaque vidéo ;
