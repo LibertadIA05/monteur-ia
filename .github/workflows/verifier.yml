@@ -1,8 +1,13 @@
 name: verifier
 # Sans clé ni crédit : les tests (Whisper compris, sur la voix d'essai) du moteur, des outils et de Remotion, puis un rendu complet de l'exemple sur une prise de synthèse.
+# Minutes de GitHub (17/12/2026 : 2 000 par mois, 164 prises par ce flux en décembre) : un envoi qui ne change que du texte
+# (.md) ou un essai ne relance plus les 10 à 30 min de vérification.
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "**.md"
+      - ".github/workflows/essai-*.yml"
   workflow_dispatch:
 
 permissions:
